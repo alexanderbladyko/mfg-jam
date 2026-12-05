@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bq7cgf36ixqgj"]
+
+[ext_resource type="Script" uid="uid://dgqxloqystt5c" path="res://src/menu.gd" id="1_t5igk"]
+[ext_resource type="PackedScene" uid="uid://1sisgcvugln4" path="res://src/scenes/components/sfx_slider.tscn" id="2_ts47l"]
+[ext_resource type="PackedScene" uid="uid://cbko2ppritlsw" path="res://src/scenes/components/music_slider.tscn" id="3_cyxwt"]
+
+[node name="Control" type="Control" unique_id=1146740931]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 3.0
+offset_right = 10.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t5igk")
+
+[node name="Button" type="Button" parent="." unique_id=1536391264]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 298.0
+offset_right = 843.0
+offset_bottom = 379.0
+text = "START
+"
+
+[node name="SfxSlider" parent="." unique_id=855824940 instance=ExtResource("2_ts47l")]
+layout_mode = 1
+offset_left = 316.0
+offset_top = 431.0
+offset_right = -289.0
+offset_bottom = -193.0
+
+[node name="MusicSlider" parent="." unique_id=1509061948 instance=ExtResource("3_cyxwt")]
+layout_mode = 1
+offset_left = 317.0
+offset_top = 502.0
+offset_right = -265.0
+offset_bottom = -122.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

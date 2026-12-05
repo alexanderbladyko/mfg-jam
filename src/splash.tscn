@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cs7uxo0v2tjue"]
+
+[ext_resource type="Script" uid="uid://cvgrv88un34vs" path="res://src/splash.gd" id="1_knr5e"]
+
+[sub_resource type="Animation" id="Animation_10vqf"]
+length = 6.5333333
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [],
+"times": PackedFloat32Array()
+}
+tracks/0/use_blend = true
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CenterContainer/AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.3333333, 2.6693728),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_86pdq"]
+resource_name = "fadeout"
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_10vqf"]
+_data = {
+&"RESET": SubResource("Animation_10vqf"),
+&"fadeout": SubResource("Animation_86pdq")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x6sd5"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=1265500306]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_knr5e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1018148529]
+libraries/ = SubResource("AnimationLibrary_10vqf")
+autoplay = &"RESET"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=23791886]
+bus = &"Music"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1100751487]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 41.0
+offset_bottom = 40.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CenterContainer" unique_id=1114091751]
+sprite_frames = SubResource("SpriteFrames_x6sd5")
+autoplay = "default"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="CenterContainer/AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

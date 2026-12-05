@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://1sisgcvugln4"]
+
+[ext_resource type="PackedScene" uid="uid://rpq3x84oyai8" path="res://src/scenes/components/slider.tscn" id="1_slider"]
+[ext_resource type="Script" uid="uid://dme8118mlfosp" path="res://src/scenes/components/sfx_slider.gd" id="2_script"]
+
+[node name="SfxSlider" unique_id=855824940 instance=ExtResource("1_slider")]
+script = ExtResource("2_script")
+value = 100.0
+
+[node name="Label" parent="HBoxContainer" parent_id_path=PackedInt32Array(1844157085) index="1" unique_id=1068497627]
+text = "EFFECTS"
+
+[node name="Value" parent="HBoxContainer" parent_id_path=PackedInt32Array(1844157085) index="3" unique_id=1161128645]
+text = "100"
