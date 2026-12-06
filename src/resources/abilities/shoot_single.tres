@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ShootAbility" format=3]
+
+[ext_resource type="Script" path="res://src/resources/shoot_ability.gd" id="1_yvs85"]
+
+[resource]
+script = ExtResource("1_yvs85")
+projectile_speed = 215.0
+beats_per_use = 2

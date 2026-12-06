@@ -1,3 +1,1 @@
-# Gold steps game
-
-For GBJam 14
+# Jam

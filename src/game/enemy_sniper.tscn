@@ -1,21 +1,26 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://dn08ewf2x7ke8"]
 
-[ext_resource type="Script" path="res://src/game/enemy_sniper.gd" id="1_sniper"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemy_sniper.png" id="2_sniper_tex"]
+[ext_resource type="Script" uid="uid://dyf0yrsyxw4a3" path="res://src/game/enemy.gd" id="1_7xewl"]
+[ext_resource type="Script" uid="uid://dcv2ediftxenx" path="res://src/resources/ability.gd" id="2_2bldv"]
+[ext_resource type="Texture2D" uid="uid://nr7v3decln82" path="res://assets/sprites/enemy_sniper.png" id="2_sniper_tex"]
+[ext_resource type="Resource" path="res://src/resources/abilities/orbit.tres" id="3_2kn2a"]
+[ext_resource type="Resource" path="res://src/resources/abilities/shoot_spread.tres" id="4_j4gt4"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_sniper"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_8joud"]
 radius = 30.0
 
-[node name="EnemySniper" type="Node2D"]
-script = ExtResource("1_sniper")
+[node name="EnemySniper" type="Node2D" unique_id=391498078]
+script = ExtResource("1_7xewl")
+max_hp = 4
+abilities = Array[ExtResource("2_2bldv")]([ExtResource("3_2kn2a"), ExtResource("4_j4gt4")])
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1310508532]
 texture = ExtResource("2_sniper_tex")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1720014423]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-shape = SubResource("CircleShape2D_sniper")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=766246212]
+shape = SubResource("CircleShape2D_8joud")

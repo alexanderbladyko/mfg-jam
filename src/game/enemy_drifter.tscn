@@ -1,21 +1,25 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://src/game/enemy_drifter.gd" id="1_drifter"]
+[ext_resource type="Script" path="res://src/game/enemy.gd" id="1_skt68"]
+[ext_resource type="Script" path="res://src/resources/ability.gd" id="2_0ifqo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy_drifter.png" id="2_drifter_tex"]
+[ext_resource type="Resource" path="res://src/resources/abilities/drift.tres" id="3_2grbc"]
+[ext_resource type="Resource" path="res://src/resources/abilities/shoot_single.tres" id="4_ssykk"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_drifter"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_0pn3f"]
 radius = 24.0
 
-[node name="EnemyDrifter" type="Node2D"]
-script = ExtResource("1_drifter")
+[node name="EnemyDrifter" type="Node2D" unique_id=719010298]
+script = ExtResource("1_skt68")
+abilities = Array[ExtResource("2_0ifqo")]([ExtResource("3_2grbc"), ExtResource("4_ssykk")])
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1405606207]
 texture = ExtResource("2_drifter_tex")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=688774528]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-shape = SubResource("CircleShape2D_drifter")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=646029558]
+shape = SubResource("CircleShape2D_0pn3f")

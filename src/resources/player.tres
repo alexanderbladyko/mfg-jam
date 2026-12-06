@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PlayerParams" format=3 uid="uid://dg2jy1mn78t7a"]
+
+[ext_resource type="Script" uid="uid://cdpk3kr4a42ke" path="res://src/resources/player_params.gd" id="1_164lo"]
+
+[resource]
+script = ExtResource("1_164lo")
+parry_window = 1.0
+metadata/_custom_type_script = "uid://cdpk3kr4a42ke"

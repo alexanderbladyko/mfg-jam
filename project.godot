@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://ctcsskq1485cy"
 [autoload]
 
 ECS="*uid://dfqwl5njvdnmq"
+Progress="*res://src/services/progress.gd"
 
 [display]
 

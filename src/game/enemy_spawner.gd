@@ -45,8 +45,8 @@ func _process(delta: float) -> void:
 func _spawn_wave() -> void:
 	for scene in WAVES[wave]:
 		var e := scene.instantiate() as Enemy
+		e.position = _random_spot()
 		_arena.enemies.add_child(e)
-		e.global_position = _random_spot()
 	wave += 1
 	_timer = delay_between_waves
 	wave_started.emit(wave)

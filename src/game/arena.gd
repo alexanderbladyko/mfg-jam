@@ -3,12 +3,12 @@ extends Node2D
 
 static var current: Arena = null
 
+@export var world_params: WorldParams
+
 signal score_changed(score: int)
 signal player_hp_changed(hp: int, max_hp: int)
 signal game_over(final_score: int)
 
-const SCORE_PARRY := 25
-const SCORE_KILL := 150
 
 var score: int = 0
 var is_over: bool = false
@@ -32,6 +32,8 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	if world_params:
+		conductor.bpm = world_params.bpm
 	player.hp_changed.connect(func(hp, max_hp): player_hp_changed.emit(hp, max_hp))
 	player.died.connect(_finish)
 	spawner.bind(self)
@@ -58,11 +60,11 @@ func add_score(amount: int, at: Vector2, color: Color) -> void:
 
 
 func on_projectile_parried(at: Vector2) -> void:
-	add_score(SCORE_PARRY, at, Color(0.6, 0.95, 1.0))
+	add_score(world_params.score_per_parry, at, Color(0.6, 0.95, 1.0))
 
 
 func on_enemy_killed(enemy: Enemy) -> void:
-	add_score(SCORE_KILL, enemy.global_position, Color(1.0, 0.85, 0.4))
+	add_score(world_params.score_per_kill, enemy.global_position, Color(1.0, 0.85, 0.4))
 
 
 func restart() -> void:
@@ -75,6 +77,7 @@ func _finish() -> void:
 	is_over = true
 	conductor.running = false
 	spawner.stop()
+	Progress.end_run(score)
 	game_over.emit(score)
 
 
