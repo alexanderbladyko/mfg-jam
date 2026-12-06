@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/game/enemy_drifter.gd" id="1_drifter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_drifter.png" id="2_drifter_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_drifter"]
+radius = 24.0
+
+[node name="EnemyDrifter" type="Node2D"]
+script = ExtResource("1_drifter")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_drifter_tex")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_drifter")

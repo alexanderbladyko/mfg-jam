@@ -1,3 +1,31 @@
 [gd_scene format=3 uid="uid://bce5frdfxuodo"]
 
-[node name="Game" type="Node2D" unique_id=366458613]
+[ext_resource type="Script" uid="uid://dix7mql2d3hxm" path="res://src/game/arena.gd" id="1_arena"]
+[ext_resource type="Script" uid="uid://cuuabans8nubp" path="res://src/game/conductor.gd" id="2_conductor"]
+[ext_resource type="PackedScene" path="res://src/game/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://bhb1rj58cnwnu" path="res://src/game/enemy_spawner.gd" id="4_spawner"]
+[ext_resource type="PackedScene" path="res://src/game/hud.tscn" id="5_hud"]
+
+[node name="Game" type="Node2D" unique_id=1256536414]
+script = ExtResource("1_arena")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1324027934]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.0784314, 0.0862745, 0.117647, 1)
+
+[node name="Conductor" type="Node" parent="." unique_id=1989445630]
+script = ExtResource("2_conductor")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1161203324]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=1384428113]
+
+[node name="Player" parent="." unique_id=1392582826 instance=ExtResource("3_player")]
+position = Vector2(576, 324)
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=765043069]
+script = ExtResource("4_spawner")
+
+[node name="HUD" parent="." unique_id=1182040969 instance=ExtResource("5_hud")]
