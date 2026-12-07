@@ -5,6 +5,7 @@
 
 [sub_resource type="Resource" id="Resource_7rf2n"]
 script = ExtResource("2_1sl01")
+bpm = 120.0
 metadata/_custom_type_script = "uid://borpgu1lanw07"
 
 [node name="Game" unique_id=780921798 instance=ExtResource("1_base")]

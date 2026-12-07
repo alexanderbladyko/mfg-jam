@@ -22,21 +22,12 @@ buses/default_bus_layout="uid://ctcsskq1485cy"
 
 [autoload]
 
-ECS="*uid://dfqwl5njvdnmq"
 Progress="*res://src/services/progress.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/gecs/plugin.cfg")
-
-[gecs]
-
-settings/debug_mode=true
 
 [input]
 

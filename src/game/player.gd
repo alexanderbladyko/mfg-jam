@@ -4,17 +4,15 @@ extends Node2D
 signal hp_changed(hp: int, max_hp: int)
 signal died
 
-@export var max_hp: int = 5
-@export var move_speed: float = 280.0
-@export var parry_active_time: float = 0.16
-@export var miss_lockout_time: float = 0.45
-@export var invulnerable_time: float = 0.9
+const MOUSE_DEADZONE := 8.0
 
-var hp: int = 5
+@export var params: PlayerParams
+
+var hp: int = 0
+var max_hp: int = 0
 var is_dead: bool = false
 
 var _parry_timer: float = 0.0
-var _lockout_timer: float = 0.0
 var _invuln_timer: float = 0.0
 var _last_parry_beat: int = -1
 
@@ -24,23 +22,22 @@ var _last_parry_beat: int = -1
 
 
 func _ready() -> void:
+	max_hp = params.initial_hp
 	hp = max_hp
 	hp_changed.emit(hp, max_hp)
 
 
-func is_locked_out() -> bool:
-	return _lockout_timer > 0.0
+func in_parry_window() -> bool:
+	return Arena.current.conductor.time_since_beat <= params.parry_window
 
 
 func _physics_process(delta: float) -> void:
 	_parry_timer = maxf(_parry_timer - delta, 0.0)
-	_lockout_timer = maxf(_lockout_timer - delta, 0.0)
 	_invuln_timer = maxf(_invuln_timer - delta, 0.0)
 	if is_dead:
 		return
 
-	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	position += dir * move_speed * delta
+	position += _move_direction() * params.move_speed * delta
 	var r := Arena.current.bounds().grow(-28.0)
 	position = position.clamp(r.position, r.end)
 
@@ -53,17 +50,22 @@ func _physics_process(delta: float) -> void:
 	sprite.modulate.a = 0.4 if _invuln_timer > 0.0 else 1.0
 
 
+func _move_direction() -> Vector2:
+	var keys := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if keys != Vector2.ZERO:
+		return keys
+	var to_mouse := get_global_mouse_position() - global_position
+	if to_mouse.length() > MOUSE_DEADZONE:
+		return to_mouse.normalized()
+	return Vector2.ZERO
+
+
 func _try_parry() -> void:
-	var arena := Arena.current
-	var c := arena.conductor
-	if arena.is_over or is_locked_out():
+	var beat := Arena.current.conductor.beat_index
+	if not in_parry_window() or beat == _last_parry_beat:
 		return
-	if not c.in_window() or c.beat_index == _last_parry_beat:
-		_lockout_timer = miss_lockout_time
-		arena.popup("MISS", global_position, Color(1, 0.4, 0.4))
-		return
-	_last_parry_beat = c.beat_index
-	_parry_timer = parry_active_time
+	_last_parry_beat = beat
+	_parry_timer = params.parry_active_time
 	_sweep()
 
 
@@ -78,7 +80,7 @@ func take_damage(amount: int, _from: Node = null) -> void:
 	if is_dead or _invuln_timer > 0.0:
 		return
 	hp = maxi(hp - amount, 0)
-	_invuln_timer = invulnerable_time
+	_invuln_timer = params.invulnerable_time
 	hp_changed.emit(hp, max_hp)
 	Arena.current.popup("-%d" % amount, global_position, Color(1, 0.35, 0.35))
 	if hp == 0:

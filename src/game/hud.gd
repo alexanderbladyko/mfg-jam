@@ -27,7 +27,7 @@ func _process(_delta: float) -> void:
 		return
 	var c := _arena.conductor
 	beat_dot.scale = Vector2.ONE * (0.75 + 1.1 * pow(1.0 - c.time_since_beat / c.duration(), 4.0))
-	if c.in_window() and not _arena.player.is_locked_out():
+	if _arena.player.in_parry_window():
 		beat_dot.modulate = Color(0.5, 1.0, 1.0)
 	else:
 		beat_dot.modulate = Color(1, 1, 1, 0.35)
