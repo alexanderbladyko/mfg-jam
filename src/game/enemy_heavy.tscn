@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://chcsv8vygxed1"]
+
+[ext_resource type="Script" uid="uid://dyf0yrsyxw4a3" path="res://src/game/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://dcv2ediftxenx" path="res://src/resources/ability.gd" id="2_ability"]
+[ext_resource type="Texture2D" uid="uid://nr7v3decln82" path="res://assets/sprites/enemy_sniper.png" id="3_tex"]
+[ext_resource type="Resource" path="res://src/resources/abilities/drift.tres" id="4_drift"]
+[ext_resource type="Resource" path="res://src/resources/abilities/shoot_spread.tres" id="5_spread"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heavy"]
+radius = 40.0
+
+[node name="EnemyHeavy" type="Node2D" unique_id=1374609881]
+script = ExtResource("1_enemy")
+max_hp = 8
+abilities = Array[ExtResource("2_ability")]([ExtResource("4_drift"), ExtResource("5_spread")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=804883227]
+modulate = Color(1, 0.55, 0.45, 1)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3_tex")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=366769487]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1583669869]
+shape = SubResource("CircleShape2D_heavy")

@@ -4,6 +4,7 @@ extends Node2D
 static var current: Arena = null
 
 @export var world_params: WorldParams
+@export var world_size: Vector2 = Vector2(23040, 12960)
 
 signal score_changed(score: int)
 signal player_hp_changed(hp: int, max_hp: int)
@@ -18,7 +19,8 @@ var is_over: bool = false
 @onready var spawner: EnemySpawner = $EnemySpawner
 @onready var projectiles: Node2D = $Projectiles
 @onready var enemies: Node2D = $Enemies
-@onready var background: ColorRect = $Background
+@onready var background: BackgroundParallax = $Background
+@onready var camera: FollowCamera = $Camera2D
 @onready var hud: CanvasLayer = $HUD
 
 
@@ -38,15 +40,15 @@ func _ready() -> void:
 	player.died.connect(_finish)
 	spawner.bind(self)
 	hud.bind(self)
-	get_viewport().size_changed.connect(_fit_to_window)
-	_fit_to_window()
 	player.position = bounds().get_center()
+	camera.bind(self)
+	background.bind(self)
 	score_changed.emit(score)
 	player_hp_changed.emit(player.hp, player.max_hp)
 
 
 func bounds() -> Rect2:
-	return Rect2(Vector2.ZERO, get_viewport_rect().size)
+	return Rect2(Vector2.ZERO, world_size)
 
 
 func popup(text: String, at: Vector2, color: Color) -> void:
@@ -79,9 +81,3 @@ func _finish() -> void:
 	spawner.stop()
 	Progress.end_run(score)
 	game_over.emit(score)
-
-
-func _fit_to_window() -> void:
-	background.size = bounds().size
-	var r := bounds().grow(-28.0)
-	player.position = player.position.clamp(r.position, r.end)

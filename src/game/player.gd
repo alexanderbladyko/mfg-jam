@@ -3,6 +3,7 @@ extends Node2D
 
 signal hp_changed(hp: int, max_hp: int)
 signal died
+signal eleven_hit
 
 const MOUSE_DEADZONE := 8.0
 
@@ -15,6 +16,8 @@ var is_dead: bool = false
 var _parry_timer: float = 0.0
 var _invuln_timer: float = 0.0
 var _last_parry_beat: int = -1
+
+var _successful_beats_count: int = 0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var parry_zone: Area2D = $ParryZone
@@ -29,6 +32,7 @@ func _ready() -> void:
 
 func in_parry_window() -> bool:
 	return Arena.current.conductor.time_since_beat <= params.parry_window
+	
 
 
 func _physics_process(delta: float) -> void:
@@ -51,19 +55,26 @@ func _physics_process(delta: float) -> void:
 
 
 func _move_direction() -> Vector2:
-	var keys := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if keys != Vector2.ZERO:
-		return keys
-	var to_mouse := get_global_mouse_position() - global_position
-	if to_mouse.length() > MOUSE_DEADZONE:
-		return to_mouse.normalized()
-	return Vector2.ZERO
+	if params.mouse_input:
+		var to_mouse := get_global_mouse_position() - global_position
+		if to_mouse.length() > MOUSE_DEADZONE:
+			return to_mouse.normalized()
+		return Vector2.ZERO
+
+	return Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	
 
 
 func _try_parry() -> void:
 	var beat := Arena.current.conductor.beat_index
 	if not in_parry_window() or beat == _last_parry_beat:
 		return
+	_successful_beats_count += 1
+	
+	if _successful_beats_count == 11:
+		eleven_hit.emit()
+		_successful_beats_count = 0
+
 	_last_parry_beat = beat
 	_parry_timer = params.parry_active_time
 	_sweep()

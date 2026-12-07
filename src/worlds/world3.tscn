@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" uid="uid://bce5frdfxuodo" path="res://src/worlds/base_world.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://src/resources/worlds/world3.tres" id="2_params"]
+
+[node name="Game" instance=ExtResource("1_base")]
+world_params = ExtResource("2_params")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WorldParams" format=3]
+
+[ext_resource type="Script" path="res://src/resources/world_params.gd" id="1_jex1r"]
+[ext_resource type="Script" path="res://src/resources/spawner_params.gd" id="2_u463i"]
+[ext_resource type="Script" path="res://src/resources/wave_params.gd" id="3_fdvl3"]
+
+[sub_resource type="Resource" id="Resource_v3mh7"]
+script = ExtResource("3_fdvl3")
+enemies = Array[int]([2, 0])
+time = 1.5
+
+[sub_resource type="Resource" id="Resource_l0fi3"]
+script = ExtResource("3_fdvl3")
+enemies = Array[int]([2, 1, 1])
+time = 10.0
+
+[sub_resource type="Resource" id="Resource_xp1ye"]
+script = ExtResource("3_fdvl3")
+enemies = Array[int]([2, 2, 0, 0])
+time = 20.0
+
+[sub_resource type="Resource" id="Resource_dqllr"]
+script = ExtResource("2_u463i")
+waves = Array[ExtResource("3_fdvl3")]([SubResource("Resource_v3mh7"), SubResource("Resource_l0fi3"), SubResource("Resource_xp1ye")])
+
+[resource]
+script = ExtResource("1_jex1r")
+bpm = 160.0
+score_per_kill = 220
+score_per_parry = 40
+spawner = SubResource("Resource_dqllr")

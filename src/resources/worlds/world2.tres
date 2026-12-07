@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WorldParams" format=3]
+
+[ext_resource type="Script" path="res://src/resources/world_params.gd" id="1_bridt"]
+[ext_resource type="Script" path="res://src/resources/spawner_params.gd" id="2_u1mqy"]
+[ext_resource type="Script" path="res://src/resources/wave_params.gd" id="3_sjj6j"]
+
+[sub_resource type="Resource" id="Resource_0r0t6"]
+script = ExtResource("3_sjj6j")
+enemies = Array[int]([1, 1])
+time = 1.5
+
+[sub_resource type="Resource" id="Resource_fm46p"]
+script = ExtResource("3_sjj6j")
+enemies = Array[int]([0, 0, 1, 0])
+time = 12.0
+
+[sub_resource type="Resource" id="Resource_dpugi"]
+script = ExtResource("3_sjj6j")
+enemies = Array[int]([2, 1])
+time = 24.0
+
+[sub_resource type="Resource" id="Resource_c2ecb"]
+script = ExtResource("2_u1mqy")
+waves = Array[ExtResource("3_sjj6j")]([SubResource("Resource_0r0t6"), SubResource("Resource_fm46p"), SubResource("Resource_dpugi")])
+
+[resource]
+script = ExtResource("1_bridt")
+bpm = 130.0
+score_per_kill = 180
+score_per_parry = 30
+spawner = SubResource("Resource_c2ecb")

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WorldParams" format=3 uid="uid://cb2gdcpjcd22x"]
+
+[ext_resource type="Script" uid="uid://borpgu1lanw07" path="res://src/resources/world_params.gd" id="1_mh7el"]
+[ext_resource type="Script" uid="uid://cj8yubu1lxbj6" path="res://src/resources/spawner_params.gd" id="2_0abxw"]
+[ext_resource type="Script" uid="uid://crk1v8julexus" path="res://src/resources/wave_params.gd" id="3_aurws"]
+
+[sub_resource type="Resource" id="Resource_rwm7f"]
+script = ExtResource("3_aurws")
+enemies = Array[int]([0, 0, 0, 0, 0, 0, 0, 0])
+time = 2.0
+
+[sub_resource type="Resource" id="Resource_fbysv"]
+script = ExtResource("3_aurws")
+enemies = Array[int]([0, 1, 0, 0, 1, 0])
+time = 14.0
+
+[sub_resource type="Resource" id="Resource_c6f07"]
+script = ExtResource("3_aurws")
+enemies = Array[int]([1, 0, 1, 1, 0, 0, 0, 0])
+time = 28.0
+
+[sub_resource type="Resource" id="Resource_oxdwn"]
+script = ExtResource("2_0abxw")
+waves = Array[ExtResource("3_aurws")]([SubResource("Resource_rwm7f"), SubResource("Resource_fbysv"), SubResource("Resource_c6f07")])
+
+[resource]
+script = ExtResource("1_mh7el")
+bpm = 180.0
+spawner = SubResource("Resource_oxdwn")
