@@ -38,6 +38,7 @@ func _ready() -> void:
 		conductor.bpm = world_params.bpm
 	player.hp_changed.connect(func(hp, max_hp): player_hp_changed.emit(hp, max_hp))
 	player.died.connect(_finish)
+	player.eleven_hit.connect(_eleven_hits)
 	spawner.bind(self)
 	hud.bind(self)
 	player.position = bounds().get_center()
@@ -81,3 +82,8 @@ func _finish() -> void:
 	spawner.stop()
 	Progress.end_run(score)
 	game_over.emit(score)
+
+func _eleven_hits() -> void:
+	if is_over:
+		return
+	popup("ELEVEN!!!", player.global_position, Color(0.6, 0.95, 1.0))

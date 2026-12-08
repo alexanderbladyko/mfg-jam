@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://dyf0yrsyxw4a3" path="res://src/game/enemy.gd" id="1_enemy"]
 [ext_resource type="Script" uid="uid://dcv2ediftxenx" path="res://src/resources/ability.gd" id="2_ability"]
 [ext_resource type="Texture2D" uid="uid://nr7v3decln82" path="res://assets/sprites/enemy_sniper.png" id="3_tex"]
-[ext_resource type="Resource" path="res://src/resources/abilities/drift.tres" id="4_drift"]
-[ext_resource type="Resource" path="res://src/resources/abilities/shoot_spread.tres" id="5_spread"]
+[ext_resource type="Resource" uid="uid://chw2qnoprltg5" path="res://src/resources/abilities/drift.tres" id="4_drift"]
+[ext_resource type="Resource" uid="uid://bh7efli56rxl5" path="res://src/resources/abilities/shoot_spread.tres" id="5_spread"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_heavy"]
-radius = 40.0
+radius = 53.0
 
 [node name="EnemyHeavy" type="Node2D" unique_id=1374609881]
 script = ExtResource("1_enemy")

@@ -39,11 +39,8 @@ func to_player() -> Vector2:
 	return d.normalized() if d.length() > 1.0 else Vector2.DOWN
 
 
-func shoot_dir(dir: Vector2, speed: float) -> void:
-	var p := PROJECTILE.instantiate() as Projectile
-	p.damage = 1
-	Arena.current.projectiles.add_child(p)
-	p.setup(global_position + dir * 30.0, dir, speed, self)
+func shoot_dir(dir: Vector2) -> void:
+	Projectile.spawn(PROJECTILE, global_position + dir * 30.0, dir)
 
 
 func take_damage(amount: int, _from: Node = null) -> void:

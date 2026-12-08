@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="DriftMovement" format=3]
+[gd_resource type="Resource" script_class="DriftMovement" format=3 uid="uid://chw2qnoprltg5"]
 
-[ext_resource type="Script" path="res://src/resources/drift_movement.gd" id="1_ci6g0"]
+[ext_resource type="Script" uid="uid://capblftrmfygl" path="res://src/resources/drift_movement.gd" id="1_ci6g0"]
 
 [resource]
 script = ExtResource("1_ci6g0")
+move_speed = 180.0

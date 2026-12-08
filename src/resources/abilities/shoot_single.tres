@@ -4,5 +4,4 @@
 
 [resource]
 script = ExtResource("1_yvs85")
-projectile_speed = 215.0
 beats_per_use = 2

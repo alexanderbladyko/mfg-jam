@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://dyf0yrsyxw4a3" path="res://src/game/enemy.gd" id="1_skt68"]
 [ext_resource type="Script" uid="uid://dcv2ediftxenx" path="res://src/resources/ability.gd" id="2_0ifqo"]
 [ext_resource type="Texture2D" uid="uid://b0d3di5cvde65" path="res://assets/sprites/enemy_drifter.png" id="2_drifter_tex"]
-[ext_resource type="Resource" path="res://src/resources/abilities/drift.tres" id="3_2grbc"]
+[ext_resource type="Resource" uid="uid://chw2qnoprltg5" path="res://src/resources/abilities/drift.tres" id="3_2grbc"]
 [ext_resource type="Resource" path="res://src/resources/abilities/shoot_single.tres" id="4_ssykk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0pn3f"]
-radius = 24.0
+radius = 14.0
 
 [node name="EnemyDrifter" type="Node2D" unique_id=719010298]
 script = ExtResource("1_skt68")

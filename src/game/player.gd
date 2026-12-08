@@ -4,20 +4,25 @@ extends Node2D
 signal hp_changed(hp: int, max_hp: int)
 signal died
 signal eleven_hit
+signal ability_ready_changed(is_ready: bool)
 
 const MOUSE_DEADZONE := 8.0
+const SHOT_SPAWN_OFFSET := 34.0
 
 @export var params: PlayerParams
+@export var abilities: Array[PlayerAbility] = []
 
 var hp: int = 0
 var max_hp: int = 0
 var is_dead: bool = false
+var ability_ready: bool = false
 
 var _parry_timer: float = 0.0
 var _invuln_timer: float = 0.0
 var _last_parry_beat: int = -1
 
 var _successful_beats_count: int = 0
+var _abilities: Array[PlayerAbility] = []
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var parry_zone: Area2D = $ParryZone
@@ -28,6 +33,11 @@ func _ready() -> void:
 	max_hp = params.initial_hp
 	hp = max_hp
 	hp_changed.emit(hp, max_hp)
+	ability_ready_changed.emit(ability_ready)
+	for ability in abilities:
+		var instance := ability.duplicate() as PlayerAbility
+		instance.setup(self)
+		_abilities.append(instance)
 
 
 func in_parry_window() -> bool:
@@ -41,12 +51,17 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 
+	for ability in _abilities:
+		ability.tick(delta)
+
 	position += _move_direction() * params.move_speed * delta
 	var r := Arena.current.bounds().grow(-28.0)
 	position = position.clamp(r.position, r.end)
 
 	if Input.is_action_just_pressed("parry"):
 		_try_parry()
+	if Input.is_action_just_pressed("ultimate"):
+		_use_ability()
 	if _parry_timer > 0.0:
 		_sweep()
 
@@ -72,12 +87,27 @@ func _try_parry() -> void:
 	_successful_beats_count += 1
 	
 	if _successful_beats_count == 11:
-		eleven_hit.emit()
 		_successful_beats_count = 0
+		ability_ready = true
+		ability_ready_changed.emit(ability_ready)
+		eleven_hit.emit()
 
 	_last_parry_beat = beat
 	_parry_timer = params.parry_active_time
 	_sweep()
+
+
+func _use_ability() -> void:
+	if is_dead or not ability_ready:
+		return
+	ability_ready = false
+	ability_ready_changed.emit(ability_ready)
+	for ability in _abilities:
+		ability.on_activate()
+
+
+func shoot_dir(scene: PackedScene, dir: Vector2) -> void:
+	Projectile.spawn(scene, global_position + dir * SHOT_SPAWN_OFFSET, dir)
 
 
 func _sweep() -> void:

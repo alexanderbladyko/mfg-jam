@@ -7,6 +7,9 @@ extends CanvasLayer
 @onready var game_over_label: Label = $Root/GameOver/Label
 
 var _arena: Arena = null
+var _hp: int = 0
+var _max_hp: int = 0
+var _ability_ready: bool = false
 
 
 func _ready() -> void:
@@ -17,9 +20,11 @@ func bind(arena: Arena) -> void:
 	_arena = arena
 	arena.score_changed.connect(_on_score_changed)
 	arena.player_hp_changed.connect(_on_hp_changed)
+	arena.player.ability_ready_changed.connect(_on_ability_changed)
 	arena.game_over.connect(_on_game_over)
 	_on_score_changed(arena.score)
 	_on_hp_changed(arena.player.hp, arena.player.max_hp)
+	_on_ability_changed(arena.player.ability_ready)
 
 
 func _process(_delta: float) -> void:
@@ -43,7 +48,20 @@ func _on_score_changed(score: int) -> void:
 
 
 func _on_hp_changed(hp: int, max_hp: int) -> void:
-	hp_label.text = "HP %d / %d" % [hp, max_hp]
+	_hp = hp
+	_max_hp = max_hp
+	_refresh_hp()
+
+
+func _on_ability_changed(is_ready: bool) -> void:
+	_ability_ready = is_ready
+	_refresh_hp()
+
+
+func _refresh_hp() -> void:
+	hp_label.text = "HP %d / %d" % [_hp, _max_hp]
+	if _ability_ready:
+		hp_label.text += "   ELEVEN READY (RMB)"
 
 
 func _on_game_over(final_score: int) -> void:

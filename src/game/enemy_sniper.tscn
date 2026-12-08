@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://dcv2ediftxenx" path="res://src/resources/ability.gd" id="2_2bldv"]
 [ext_resource type="Texture2D" uid="uid://nr7v3decln82" path="res://assets/sprites/enemy_sniper.png" id="2_sniper_tex"]
 [ext_resource type="Resource" path="res://src/resources/abilities/orbit.tres" id="3_2kn2a"]
-[ext_resource type="Resource" path="res://src/resources/abilities/shoot_spread.tres" id="4_j4gt4"]
+[ext_resource type="Resource" uid="uid://bh7efli56rxl5" path="res://src/resources/abilities/shoot_spread.tres" id="4_j4gt4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8joud"]
-radius = 30.0
+radius = 33.0
 
 [node name="EnemySniper" type="Node2D" unique_id=391498078]
 script = ExtResource("1_7xewl")
