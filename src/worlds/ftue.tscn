@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bq57uar0ym2r2"]
+
+[ext_resource type="PackedScene" uid="uid://bce5frdfxuodo" path="res://src/worlds/base_world.tscn" id="1_xkrk3"]
+[ext_resource type="Resource" uid="uid://cb2gdcpjcd22x" path="res://src/resources/worlds/world1.tres" id="2_ccuhy"]
+[ext_resource type="AudioStream" uid="uid://dk2bsd5cbo0w3" path="res://assets/sounds/song1.wav" id="3_oamnk"]
+
+[node name="Game2" unique_id=1268736872 instance=ExtResource("1_xkrk3")]
+world_params = ExtResource("2_ccuhy")
+world_size = null
+
+[node name="AudioStreamPlayer" parent="." index="0" unique_id=1622203497]
+stream = ExtResource("3_oamnk")
+autoplay = true
+bus = &"Music"
+
+[node name="Background" parent="." index="1" unique_id=1324027934]
+texture_filter = 1

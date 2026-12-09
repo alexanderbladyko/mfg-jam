@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b2au87sn6oaie"]
+
+[ext_resource type="Script" uid="uid://bipjgainyjsbp" path="res://src/shop.gd" id="1_shop"]
+[ext_resource type="PackedScene" path="res://src/scenes/components/upgrade_button.tscn" id="2_upg_btn"]
+[ext_resource type="AudioStream" uid="uid://dqy36bsukv5rl" path="res://assets/sounds/shop_theme!.mp3" id="3_ra5xc"]
+
+[node name="Control2" type="Control" unique_id=9087273]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shop")
+
+[node name="CurrencyLabel" type="Label" parent="." unique_id=1463649204]
+layout_mode = 0
+offset_left = 933.0
+offset_top = 20.0
+offset_right = 1011.0
+offset_bottom = 60.0
+text = "COINS 0"
+
+[node name="GiveHealth1" parent="." unique_id=709914376 instance=ExtResource("2_upg_btn")]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 164.0
+offset_right = 346.0
+offset_bottom = 304.0
+upgrade_id = "give_health_1"
+
+[node name="GiveHealth2" parent="." unique_id=1423426938 instance=ExtResource("2_upg_btn")]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 272.0
+offset_right = 560.0
+offset_bottom = 412.0
+upgrade_id = "give_health_2"
+
+[node name="GiveSpeed1" parent="." unique_id=752956620 instance=ExtResource("2_upg_btn")]
+layout_mode = 0
+offset_left = 635.0
+offset_top = 118.0
+offset_right = 731.0
+offset_bottom = 258.0
+upgrade_id = "give_speed_1"
+
+[node name="DescriptionLabel" type="Label" parent="." unique_id=2136185392]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 280.0
+offset_right = 760.0
+offset_bottom = 380.0
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=15250442]
+layout_mode = 0
+offset_left = 916.0
+offset_top = 539.0
+offset_right = 1113.0
+offset_bottom = 620.0
+text = "PLAY"
+
+[node name="Button2" type="Button" parent="." unique_id=686670614]
+layout_mode = 0
+offset_left = 967.0
+offset_top = 53.0
+offset_right = 1025.0
+offset_bottom = 108.0
+text = "+
+"
+
+[node name="Button3" type="Button" parent="." unique_id=138144622]
+layout_mode = 0
+offset_left = 904.0
+offset_top = 52.0
+offset_right = 962.0
+offset_bottom = 107.0
+text = "-"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1061841828]
+stream = ExtResource("3_ra5xc")
+autoplay = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

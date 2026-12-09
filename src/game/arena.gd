@@ -14,6 +14,7 @@ signal game_over(final_score: int)
 var score: int = 0
 var is_over: bool = false
 
+@onready var music: AudioStreamPlayer = $AudioStreamPlayer
 @onready var conductor: Conductor = $Conductor
 @onready var player: Player = $Player
 @onready var spawner: EnemySpawner = $EnemySpawner
@@ -29,6 +30,7 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 	if current == self:
 		current = null
 
@@ -80,7 +82,7 @@ func _finish() -> void:
 	is_over = true
 	conductor.running = false
 	spawner.stop()
-	Progress.end_run(score)
+	Progress.add_money(score)
 	game_over.emit(score)
 
 func _eleven_hits() -> void:

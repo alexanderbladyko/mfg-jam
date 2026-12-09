@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://dbe5d2kbbvxb8"]
+
+[ext_resource type="Script" uid="uid://chw2exfceojw2" path="res://src/resources/stat_upgrade.gd" id="1_stat"]
+
+[resource]
+script = ExtResource("1_stat")
+id = "give_health_2"
+price = 4
+description = "+2 to health"
+requires = "give_health_1"

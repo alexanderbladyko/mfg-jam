@@ -14,6 +14,7 @@ const SHOT_SPAWN_OFFSET := 34.0
 
 var hp: int = 0
 var max_hp: int = 0
+var move_speed: float = 0.0
 var is_dead: bool = false
 var ability_ready: bool = false
 
@@ -31,13 +32,22 @@ var _abilities: Array[PlayerAbility] = []
 
 func _ready() -> void:
 	max_hp = params.initial_hp
+	move_speed = params.move_speed
+	for ability in abilities:
+		add_ability(ability)
+	Upgrades.apply_all(self)
+
 	hp = max_hp
 	hp_changed.emit(hp, max_hp)
 	ability_ready_changed.emit(ability_ready)
-	for ability in abilities:
-		var instance := ability.duplicate() as PlayerAbility
-		instance.setup(self)
-		_abilities.append(instance)
+
+
+func add_ability(ability: PlayerAbility) -> void:
+	if ability == null:
+		return
+	var instance := ability.duplicate() as PlayerAbility
+	instance.setup(self)
+	_abilities.append(instance)
 
 
 func in_parry_window() -> bool:
@@ -48,13 +58,12 @@ func in_parry_window() -> bool:
 func _physics_process(delta: float) -> void:
 	_parry_timer = maxf(_parry_timer - delta, 0.0)
 	_invuln_timer = maxf(_invuln_timer - delta, 0.0)
+	for ability in _abilities:
+		ability.tick(delta)
 	if is_dead:
 		return
 
-	for ability in _abilities:
-		ability.tick(delta)
-
-	position += _move_direction() * params.move_speed * delta
+	position += _move_direction() * move_speed * delta
 	var r := Arena.current.bounds().grow(-28.0)
 	position = position.clamp(r.position, r.end)
 
