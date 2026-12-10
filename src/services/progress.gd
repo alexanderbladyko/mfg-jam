@@ -8,6 +8,7 @@ const DEFAULT_UPGRADES: Array[String] = ["give_eleven_shot_1"]
 var currency: int = 0
 var unlocked_upgrades: Array[String] = []
 var selected_ability: String = ""
+var has_profile: bool = false
 
 
 func _ready() -> void:
@@ -74,6 +75,7 @@ func load_profile() -> void:
 	var data: Variant = JSON.parse_string(file.get_as_text())
 	if typeof(data) != TYPE_DICTIONARY:
 		return
+	has_profile = true
 	currency = int(data.get("currency", 0))
 	unlocked_upgrades.clear()
 	for id: Variant in data.get("unlocked_upgrades", []):

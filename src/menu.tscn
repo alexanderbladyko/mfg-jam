@@ -17,14 +17,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t5igk")
 
-[node name="Button" type="Button" parent="." unique_id=1536391264]
+[node name="NewGameButton" type="Button" parent="." unique_id=1536391264]
 layout_mode = 0
 offset_left = 303.0
 offset_top = 298.0
 offset_right = 843.0
 offset_bottom = 379.0
-text = "START
-"
+text = "NEW GAME"
+
+[node name="ContinueButton" type="Button" parent="." unique_id=1388065801]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 196.0
+offset_right = 843.0
+offset_bottom = 277.0
+text = "CONTINUE"
 
 [node name="SfxSlider" parent="." unique_id=855824940 instance=ExtResource("2_ts47l")]
 layout_mode = 1
@@ -40,4 +47,5 @@ offset_top = 502.0
 offset_right = -265.0
 offset_bottom = -122.0
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="NewGameButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

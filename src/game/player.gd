@@ -20,6 +20,7 @@ var ability_ready: bool = false
 
 var _parry_timer: float = 0.0
 var _is_invulnerable: bool = false
+var _movement_enabled: bool = true
 
 var _invuln_timer: float = 0.0
 var _last_parry_beat: int = -1
@@ -46,6 +47,15 @@ func _ready() -> void:
 
 func get_abilities() -> Array[PlayerAbility]:
 	return _abilities
+
+
+func set_movement_enabled(value: bool) -> void:
+	_movement_enabled = value
+
+
+func set_ability_ready(value: bool) -> void:
+	ability_ready = value
+	ability_ready_changed.emit(ability_ready)
 
 
 func set_invulnerability(value: bool) -> void:
@@ -93,6 +103,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _move_direction() -> Vector2:
+	if not _movement_enabled:
+		return Vector2.ZERO
 	if params.mouse_input:
 		var to_mouse := get_global_mouse_position() - global_position
 		if to_mouse.length() > MOUSE_DEADZONE:
@@ -111,8 +123,7 @@ func _try_parry() -> void:
 	
 	if _successful_beats_count == 11:
 		_successful_beats_count = 0
-		ability_ready = true
-		ability_ready_changed.emit(ability_ready)
+		set_ability_ready(true)
 		eleven_hit.emit()
 
 	_last_parry_beat = beat
@@ -120,11 +131,15 @@ func _try_parry() -> void:
 	_sweep()
 
 
+func parry_now() -> void:
+	_parry_timer = params.parry_active_time
+	_sweep()
+
+
 func _use_ability() -> void:
 	if is_dead or not ability_ready:
 		return
-	ability_ready = false
-	ability_ready_changed.emit(ability_ready)
+	set_ability_ready(false)
 	for ability in _abilities:
 		ability.on_activate()
 

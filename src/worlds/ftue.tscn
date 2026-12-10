@@ -3,6 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://bce5frdfxuodo" path="res://src/worlds/base_world.tscn" id="1_xkrk3"]
 [ext_resource type="Resource" uid="uid://cb2gdcpjcd22x" path="res://src/resources/worlds/world1.tres" id="2_ccuhy"]
 [ext_resource type="AudioStream" uid="uid://dk2bsd5cbo0w3" path="res://assets/sounds/song1.wav" id="3_oamnk"]
+[ext_resource type="Script" uid="uid://b6bdyuy4w5iut" path="res://src/game/ftue.gd" id="4_ftue"]
+[ext_resource type="Texture2D" uid="uid://kc6c6u76m2ef" path="res://assets/sprites/parry_ring.png" id="5_zone_ring"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ftue_zone"]
+radius = 112.0
 
 [node name="Game2" unique_id=1268736872 instance=ExtResource("1_xkrk3")]
 world_params = ExtResource("2_ccuhy")
@@ -10,8 +15,41 @@ world_size = null
 
 [node name="AudioStreamPlayer" parent="." index="0" unique_id=1622203497]
 stream = ExtResource("3_oamnk")
-autoplay = true
 bus = &"Music"
 
 [node name="Background" parent="." index="1" unique_id=1324027934]
 texture_filter = 1
+
+[node name="Hint" type="Label" parent="Player" parent_id_path=PackedInt32Array(1392582826) index="3" unique_id=489249837]
+z_index = 10
+offset_left = -220.0
+offset_top = -170.0
+offset_right = 220.0
+offset_bottom = -120.0
+theme_override_colors/font_color = Color(0.6, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUD" parent="." index="8" unique_id=1182040969]
+visible = false
+
+[node name="TutorialZone" type="Area2D" parent="." index="9" unique_id=523862082]
+position = Vector2(12120, 6480)
+collision_layer = 0
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="TutorialZone" index="0" unique_id=318654084]
+shape = SubResource("CircleShape2D_ftue_zone")
+
+[node name="Ring" type="Sprite2D" parent="TutorialZone" index="1" unique_id=1246097706]
+modulate = Color(0.6, 0.95, 1, 0.5)
+scale = Vector2(1.46, 1.46)
+texture = ExtResource("5_zone_ring")
+
+[node name="Ftue" type="Node" parent="." index="10" unique_id=1743801820 node_paths=PackedStringArray("zone", "hint_label")]
+script = ExtResource("4_ftue")
+zone = NodePath("../TutorialZone")
+hint_label = NodePath("../Player/Hint")
