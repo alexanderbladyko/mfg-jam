@@ -82,7 +82,7 @@ func _finish() -> void:
 	is_over = true
 	conductor.running = false
 	spawner.stop()
-	Progress.add_money(score)
+	Progress.add_money(floori(score * world_params.score_to_money))
 	game_over.emit(score)
 
 func _eleven_hits() -> void:

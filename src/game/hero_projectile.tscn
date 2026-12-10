@@ -1,10 +1,41 @@
 [gd_scene format=3 uid="uid://6afyova71p7p"]
 
 [ext_resource type="Script" uid="uid://chue5wxxlsntu" path="res://src/game/projectile.gd" id="1_proj"]
-[ext_resource type="Texture2D" uid="uid://bw7tc0bgdj6o0" path="res://assets/sprites/hero_projectile.png" id="2_hero_tex"]
+[ext_resource type="Texture2D" uid="uid://buh5k1drk7jfw" path="res://assets/sprites/hero_projectile1.png" id="2_jmvep"]
+[ext_resource type="Texture2D" uid="uid://dibx6p1eoh852" path="res://assets/sprites/hero_projectile2.png" id="3_asssy"]
+[ext_resource type="Texture2D" uid="uid://bqyynjcaprgam" path="res://assets/sprites/hero_projectile3.png" id="4_n1fkl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hero"]
 radius = 9.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wtaw"]
+atlas = ExtResource("2_jmvep")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yngdq"]
+atlas = ExtResource("3_asssy")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibilt"]
+atlas = ExtResource("4_n1fkl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pv5mg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wtaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yngdq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibilt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="HeroProjectile" type="Area2D" unique_id=615610000]
 collision_layer = 8
@@ -13,8 +44,9 @@ script = ExtResource("1_proj")
 team = 1
 speed = 460.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=314362650]
-texture = ExtResource("2_hero_tex")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1032943345]
 shape = SubResource("CircleShape2D_hero")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=886496283]
+sprite_frames = SubResource("SpriteFrames_pv5mg")
+autoplay = "default"
