@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="SlowdownAbility" format=3]
+[gd_resource type="Resource" script_class="SlowdownAbility" format=3 uid="uid://cgq5fr8n6frwg"]
 
-[ext_resource type="Script" path="res://src/resources/slowdown_ability.gd" id="1_slowdown"]
+[ext_resource type="Script" uid="uid://bhsna5pjxdl62" path="res://src/resources/slowdown_ability.gd" id="1_slowdown"]
 
 [resource]
 script = ExtResource("1_slowdown")
-duration = 3.0
-time_scale = 0.4
+description = "SloooowMooooo"

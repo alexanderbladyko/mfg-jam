@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityStatUpgrade" format=3 uid="uid://d2yu888hpflds"]
+
+[ext_resource type="Script" uid="uid://dgbhfuaxrycq4" path="res://src/resources/ability_stat_upgrade.gd" id="1_ability_stat"]
+[ext_resource type="Texture2D" uid="uid://bl5oxis7mavlb" path="res://assets/sprites/ability_slowmo.png" id="1_jvxtx"]
+
+[resource]
+script = ExtResource("1_ability_stat")
+property = &"duration"
+amount = 2.0
+id = "give_slowdown_2"
+price = 30
+description = "SlowMo is 2 seconds longer"
+icon = ExtResource("1_jvxtx")
+requires = "give_slowdown_1"

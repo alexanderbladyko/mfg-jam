@@ -22,7 +22,6 @@ static func spawn(scene: PackedScene, at: Vector2, dir: Vector2) -> Projectile:
 		return null
 	var p := scene.instantiate() as Projectile
 	if p == null:
-		push_error("Сцена снаряда без скрипта Projectile: %s" % scene.resource_path)
 		return null
 	Arena.current.projectiles.add_child(p)
 	p.global_position = at

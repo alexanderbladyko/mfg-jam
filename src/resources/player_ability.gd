@@ -1,6 +1,8 @@
 class_name PlayerAbility
 extends Resource
 
+@export_multiline var description: String = ""
+
 var host: Player = null
 
 

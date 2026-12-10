@@ -19,6 +19,8 @@ var is_dead: bool = false
 var ability_ready: bool = false
 
 var _parry_timer: float = 0.0
+var _is_invulnerable: bool = false
+
 var _invuln_timer: float = 0.0
 var _last_parry_beat: int = -1
 
@@ -40,6 +42,18 @@ func _ready() -> void:
 	hp = max_hp
 	hp_changed.emit(hp, max_hp)
 	ability_ready_changed.emit(ability_ready)
+
+
+func get_abilities() -> Array[PlayerAbility]:
+	return _abilities
+
+
+func set_invulnerability(value: bool) -> void:
+	_is_invulnerable = value
+
+
+func _is_protected() -> bool:
+	return _is_invulnerable or _invuln_timer > 0.0
 
 
 func add_ability(ability: PlayerAbility) -> void:
@@ -75,7 +89,7 @@ func _physics_process(delta: float) -> void:
 		_sweep()
 
 	ring.modulate = Color(0.6, 1, 1, 0.9) if _parry_timer > 0.0 else Color(1, 1, 1, 0.15)
-	sprite.modulate.a = 0.4 if _invuln_timer > 0.0 else 1.0
+	sprite.modulate.a = 0.4 if _is_protected() else 1.0
 
 
 func _move_direction() -> Vector2:
@@ -127,7 +141,7 @@ func _sweep() -> void:
 
 
 func take_damage(amount: int, _from: Node = null) -> void:
-	if is_dead or _invuln_timer > 0.0:
+	if is_dead or _is_protected():
 		return
 	hp = maxi(hp - amount, 0)
 	_invuln_timer = params.invulnerable_time

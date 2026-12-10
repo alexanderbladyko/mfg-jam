@@ -10,5 +10,5 @@ extends Resource
 
 
 func apply(player: Player) -> void:
-	if ability:
+	if ability and Progress.selected_ability == id:
 		player.add_ability(ability)

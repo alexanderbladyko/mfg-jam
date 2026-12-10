@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://dbe5d2kbbvxb8"]
 
+[ext_resource type="Texture2D" uid="uid://cjgy3s1gkwkp3" path="res://assets/sprites/stat_health.png" id="1_5aw1f"]
 [ext_resource type="Script" uid="uid://chw2exfceojw2" path="res://src/resources/stat_upgrade.gd" id="1_stat"]
 
 [resource]
@@ -7,4 +8,5 @@ script = ExtResource("1_stat")
 id = "give_health_2"
 price = 4
 description = "+2 to health"
+icon = ExtResource("1_5aw1f")
 requires = "give_health_1"

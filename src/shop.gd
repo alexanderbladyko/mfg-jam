@@ -1,7 +1,10 @@
 extends Control
 
+const ABILITY_BUTTON := preload("res://src/scenes/components/ability_button.tscn")
+
 @onready var currency_label: Label = $CurrencyLabel
 @onready var description_label: Label = $DescriptionLabel
+@onready var ability_list: HBoxContainer = $AbilityList
 
 
 func _ready() -> void:
@@ -10,8 +13,18 @@ func _ready() -> void:
 		var button := node as UpgradeButton
 		button.hovered.connect(_on_upgrade_hovered)
 		button.unhovered.connect(_on_upgrade_unhovered)
+	_build_ability_list()
 	_refresh()
 	description_label.text = ""
+
+
+func _build_ability_list() -> void:
+	for id: String in Upgrades.ability_upgrades():
+		var button := ABILITY_BUTTON.instantiate() as AbilityButton
+		button.upgrade_id = id
+		button.hovered.connect(_on_upgrade_hovered)
+		button.unhovered.connect(_on_upgrade_unhovered)
+		ability_list.add_child(button)
 
 
 func _refresh() -> void:
@@ -31,8 +44,8 @@ func _on_button_pressed() -> void:
 
 
 func _on_button_2_pressed() -> void:
-	Progress.add_money(1)
+	Progress.add_money(10)
 
 
 func _on_button_3_pressed() -> void:
-	Progress.add_money(-1)
+	Progress.add_money(-10)

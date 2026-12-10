@@ -3,6 +3,7 @@ extends Node
 signal changed
 
 const SAVE_PATH := "user://progress.json"
+const DEFAULT_UPGRADES: Array[String] = ["give_eleven_shot_1"]
 
 var currency: int = 0
 var unlocked_upgrades: Array[String] = []
@@ -11,10 +12,11 @@ var selected_ability: String = ""
 
 func _ready() -> void:
 	load_profile()
+	grant_defaults()
 
 
 func add_money(money: int) -> void:
-	currency += money
+	currency = maxi(currency + money, 0)
 	save()
 	changed.emit()
 
@@ -86,5 +88,14 @@ func reset() -> void:
 	currency = 0
 	unlocked_upgrades.clear()
 	selected_ability = ""
+	grant_defaults()
 	save()
 	changed.emit()
+
+
+func grant_defaults() -> void:
+	for id: String in DEFAULT_UPGRADES:
+		if not unlocked_upgrades.has(id):
+			unlocked_upgrades.append(id)
+	if selected_ability.is_empty() and not DEFAULT_UPGRADES.is_empty():
+		selected_ability = DEFAULT_UPGRADES[0]
