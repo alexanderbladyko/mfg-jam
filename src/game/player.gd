@@ -31,6 +31,7 @@ var _abilities: Array[PlayerAbility] = []
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var parry_zone: Area2D = $ParryZone
 @onready var ring: Sprite2D = $ParryZone/Ring
+@onready var beat_sphere: BeatSphere = $BeatSphere
 
 
 func _ready() -> void:

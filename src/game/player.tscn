@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://tkyjiwqwtp6m" path="res://assets/sprites/player_ball.png" id="2_ball"]
 [ext_resource type="Texture2D" uid="uid://kc6c6u76m2ef" path="res://assets/sprites/parry_ring.png" id="3_ring"]
 [ext_resource type="Resource" uid="uid://dg2jy1mn78t7a" path="res://src/resources/player.tres" id="4_params"]
-[ext_resource type="Script" uid="uid://2mx7ieuxc4h" path="res://src/resources/player_ability.gd" id="5_ability"]
+[ext_resource type="Script" uid="uid://bigdl7lorav7t" path="res://src/game/beat_sphere.gd" id="6_beat"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_parry"]
 radius = 92.0
@@ -15,7 +15,6 @@ radius = 26.0
 [node name="Player" type="Node2D" unique_id=734809976]
 script = ExtResource("1_player")
 params = ExtResource("4_params")
-abilities = Array[ExtResource("5_ability")]([])
 
 [node name="ParryZone" type="Area2D" parent="." unique_id=1896577453]
 collision_layer = 16
@@ -26,11 +25,16 @@ monitorable = false
 shape = SubResource("CircleShape2D_parry")
 
 [node name="Ring" type="Sprite2D" parent="ParryZone" unique_id=377002036]
+visible = false
 modulate = Color(1, 1, 1, 0.18)
 texture = ExtResource("3_ring")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=255013291]
 texture = ExtResource("2_ball")
+
+[node name="BeatSphere" type="Node2D" parent="." unique_id=1902347744]
+script = ExtResource("6_beat")
+parry_color = Color(0.26425737, 0.7361061, 0.42130595, 0.4509804)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1843971565]
 collision_mask = 0

@@ -5,14 +5,20 @@ static var current: Arena = null
 
 @export var world_params: WorldParams
 @export var world_size: Vector2 = Vector2(23040, 12960)
+@export var shop_scene: String = "res://src/shop.tscn"
+@export var exit_delay: float = 2.5
 
 signal score_changed(score: int)
 signal player_hp_changed(hp: int, max_hp: int)
-signal game_over(final_score: int)
+signal time_changed(time_left: float)
+signal game_over(final_score: int, timeout: bool)
 
 
 var score: int = 0
 var is_over: bool = false
+var time_left: float = 0.0
+var timer_running: bool = true
+var _exit_timer: float = 0.0
 
 @onready var music: AudioStreamPlayer = $AudioStreamPlayer
 @onready var conductor: Conductor = $Conductor
@@ -38,6 +44,7 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	if world_params:
 		conductor.bpm = world_params.bpm
+		time_left = world_params.battle_time
 	player.hp_changed.connect(func(hp, max_hp): player_hp_changed.emit(hp, max_hp))
 	player.died.connect(_finish)
 	player.eleven_hit.connect(_eleven_hits)
@@ -48,6 +55,31 @@ func _ready() -> void:
 	background.bind(self)
 	score_changed.emit(score)
 	player_hp_changed.emit(player.hp, player.max_hp)
+	time_changed.emit(time_left)
+
+
+func _process(delta: float) -> void:
+	if is_over:
+		if _exit_timer > 0.0:
+			_exit_timer -= delta
+			if _exit_timer <= 0.0:
+				exit_to_shop()
+		return
+	if not timer_running:
+		return
+	time_left = maxf(time_left - delta, 0.0)
+	time_changed.emit(time_left)
+	if time_left <= 0.0:
+		_finish(true)
+
+
+func stop_timer() -> void:
+	timer_running = false
+
+
+func exit_to_shop() -> void:
+	_exit_timer = 0.0
+	get_tree().change_scene_to_file(shop_scene)
 
 
 func bounds() -> Rect2:
@@ -76,14 +108,15 @@ func restart() -> void:
 	get_tree().reload_current_scene()
 
 
-func _finish() -> void:
+func _finish(timeout: bool = false) -> void:
 	if is_over:
 		return
 	is_over = true
 	conductor.running = false
 	spawner.stop()
 	Progress.add_money(floori(score * world_params.score_to_money))
-	game_over.emit(score)
+	_exit_timer = exit_delay
+	game_over.emit(score, timeout)
 
 func _eleven_hits() -> void:
 	if is_over:

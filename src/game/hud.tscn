@@ -49,46 +49,21 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 30
 text = "SCORE 0"
 
-[node name="BeatIndicator" type="Control" parent="Root" unique_id=1749069395]
+[node name="TimeLabel" type="Label" parent="Root" unique_id=1194882736]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -140.0
-offset_right = 50.0
-offset_bottom = -40.0
+offset_left = -90.0
+offset_top = 18.0
+offset_right = 90.0
+offset_bottom = 70.0
 grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="Window" type="ColorRect" parent="Root/BeatIndicator" unique_id=2037254498]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.45, 0.55, 0.7, 0.3)
-
-[node name="Dot" type="ColorRect" parent="Root/BeatIndicator" unique_id=1526233050]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -22.0
-offset_right = 22.0
-offset_bottom = 22.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(22, 22)
-mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "1:00"
+horizontal_alignment = 1
 
 [node name="GameOver" type="Control" parent="Root" unique_id=216227001]
 visible = false

@@ -29,6 +29,8 @@ func _ready() -> void:
 
 func _start() -> void:
 	_arena.spawner.stop()
+	_arena.stop_timer()
+	_arena.player.beat_sphere.hide()
 	if zone == null:
 		push_error("Ftue: zone is not assigned")
 		set_process(false)
