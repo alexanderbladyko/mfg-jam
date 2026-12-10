@@ -1,8 +1,39 @@
 [gd_scene format=3 uid="uid://c8g7n42trugij"]
 
 [ext_resource type="Script" uid="uid://chue5wxxlsntu" path="res://src/game/projectile.gd" id="1_proj"]
-[ext_resource type="Texture2D" uid="uid://hhfn7athv6rl" path="res://assets/sprites/projectile.png" id="2_proj_tex"]
-[ext_resource type="PackedScene" path="res://src/game/hero_projectile.tscn" id="3_hero"]
+[ext_resource type="PackedScene" uid="uid://6afyova71p7p" path="res://src/game/hero_projectile.tscn" id="3_hero"]
+[ext_resource type="Texture2D" uid="uid://chperhvrwsa8a" path="res://assets/sprites/projectile1.png" id="3_psqor"]
+[ext_resource type="Texture2D" uid="uid://pyq6eymvwlqu" path="res://assets/sprites/projectile2.png" id="4_0swpm"]
+[ext_resource type="Texture2D" uid="uid://b8uu32q0c82cr" path="res://assets/sprites/projectile3.png" id="5_7wqr6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rokpa"]
+atlas = ExtResource("3_psqor")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj6s3"]
+atlas = ExtResource("4_0swpm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ym23f"]
+atlas = ExtResource("5_7wqr6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pv5mg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rokpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dj6s3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ym23f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
 radius = 9.0
@@ -10,11 +41,12 @@ radius = 9.0
 [node name="Projectile" type="Area2D" unique_id=1801932830]
 collision_layer = 4
 script = ExtResource("1_proj")
-speed = 230.0
 parried_scene = ExtResource("3_hero")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=359208541]
-texture = ExtResource("2_proj_tex")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1689585179]
+position = Vector2(-5, 0)
+sprite_frames = SubResource("SpriteFrames_pv5mg")
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1164923511]
 shape = SubResource("CircleShape2D_proj")
