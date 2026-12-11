@@ -4,6 +4,7 @@ extends Node2D
 static var current: Arena = null
 
 @export var world_params: WorldParams
+@export var world_index: int = 0
 @export var world_size: Vector2 = Vector2(23040, 12960)
 @export var shop_scene: String = "res://src/shop.tscn"
 @export var exit_delay: float = 2.5
@@ -115,6 +116,8 @@ func _finish(timeout: bool = false) -> void:
 	conductor.running = false
 	spawner.stop()
 	Progress.add_money(floori(score * world_params.score_to_money))
+	if timeout:
+		Progress.complete_world(world_index)
 	_exit_timer = exit_delay
 	game_over.emit(score, timeout)
 

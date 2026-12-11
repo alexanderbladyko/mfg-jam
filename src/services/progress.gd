@@ -4,11 +4,15 @@ signal changed
 
 const SAVE_PATH := "user://progress.json"
 const DEFAULT_UPGRADES: Array[String] = ["give_eleven_shot_1"]
+const WORLD_COUNT := 3
 
 var currency: int = 0
 var unlocked_upgrades: Array[String] = []
 var selected_ability: String = ""
 var has_profile: bool = false
+
+var unlocked_worlds: int = 1
+var selected_world: int = 1
 
 
 func _ready() -> void:
@@ -55,6 +59,29 @@ func select_ability(id: String) -> bool:
 	return true
 
 
+func is_world_unlocked(index: int) -> bool:
+	return index >= 1 and index <= unlocked_worlds
+
+
+func select_world(index: int) -> bool:
+	if not is_world_unlocked(index) or selected_world == index:
+		return false
+	selected_world = index
+	save()
+	changed.emit()
+	return true
+
+
+func complete_world(index: int) -> bool:
+	if index < unlocked_worlds or index >= WORLD_COUNT:
+		return false
+	unlocked_worlds = index + 1
+	selected_world = unlocked_worlds
+	save()
+	changed.emit()
+	return true
+
+
 func save() -> void:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -63,6 +90,8 @@ func save() -> void:
 		"currency": currency,
 		"unlocked_upgrades": unlocked_upgrades,
 		"selected_ability": selected_ability,
+		"unlocked_worlds": unlocked_worlds,
+		"selected_world": selected_world,
 	}, "\t"))
 
 
@@ -81,6 +110,8 @@ func load_profile() -> void:
 	for id: Variant in data.get("unlocked_upgrades", []):
 		if typeof(id) == TYPE_STRING and not unlocked_upgrades.has(id):
 			unlocked_upgrades.append(id)
+	unlocked_worlds = clampi(int(data.get("unlocked_worlds", 1)), 1, WORLD_COUNT)
+	selected_world = clampi(int(data.get("selected_world", 1)), 1, unlocked_worlds)
 	selected_ability = str(data.get("selected_ability", ""))
 	if not selected_ability.is_empty() and not has_upgrade(selected_ability):
 		selected_ability = ""
@@ -88,6 +119,8 @@ func load_profile() -> void:
 
 func reset() -> void:
 	currency = 0
+	unlocked_worlds = 1
+	selected_world = 1
 	unlocked_upgrades.clear()
 	selected_ability = ""
 	grant_defaults()
