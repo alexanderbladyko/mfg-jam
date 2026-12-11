@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://8rm8a183uxsm"]
 
 [ext_resource type="Script" uid="uid://ba557vf0a05k5" path="res://src/game/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://dht827v0vjmw7" path="res://assets/sprites/cranked.webp" id="2_cranked"]
+[ext_resource type="Texture2D" uid="uid://e2wxkojpejbb" path="res://assets/sprites/parry_1.webp" id="3_parry"]
+[ext_resource type="Texture2D" uid="uid://c2nsffknsdlfj" path="res://assets/sprites/hpbar.png" id="4_hpbar"]
+[ext_resource type="Texture2D" uid="uid://bqmpn23kv6drj" path="res://assets/sprites/hpprogress.png" id="5_hpprogress"]
 
 [node name="HUD" type="CanvasLayer" unique_id=868255214]
 script = ExtResource("1_hud")
@@ -23,27 +27,43 @@ offset_bottom = 158.0
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="HpLabel" type="Label" parent="Root" unique_id=722812291]
+[node name="HpBar" type="TextureProgressBar" parent="Root" unique_id=1587244309]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 62.0
-offset_right = 319.0
-offset_bottom = 96.0
+offset_left = -31.0
+offset_top = -25.0
+offset_right = 2017.0
+offset_bottom = 1399.0
+scale = Vector2(0.125, 0.125)
+mouse_filter = 2
+max_value = 5.0
+texture_under = ExtResource("4_hpbar")
+texture_progress = ExtResource("5_hpprogress")
+texture_progress_offset = Vector2(562, 668)
+
+[node name="HpLabel" type="Label" parent="Root" unique_id=722812291]
+visible = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = 105.0
+offset_right = 310.0
+offset_bottom = 157.0
 theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 text = "HP @@@@@"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ScoreLabel" type="Label" parent="Root" unique_id=381711099]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.492
-anchor_right = 0.492
-offset_left = -69.784
-offset_top = 81.0
-offset_right = 70.216
-offset_bottom = 123.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -177.0
+offset_top = 29.0
+offset_right = -37.0
+offset_bottom = 71.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 30
@@ -54,16 +74,54 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -90.0
-offset_top = 18.0
-offset_right = 90.0
-offset_bottom = 70.0
+offset_left = -91.0
+offset_top = 4.0
+offset_right = 89.0
+offset_bottom = 59.0
 grow_horizontal = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 40
 text = "1:00"
 horizontal_alignment = 1
+
+[node name="ParryIcon" type="TextureRect" parent="Root" unique_id=1412903755]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -112.0
+offset_top = -580.0
+offset_right = 115.627075
+offset_bottom = -422.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_parry")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UltimateIcon" type="TextureRect" parent="Root" unique_id=281104601]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -117.0
+offset_top = -155.0
+offset_right = 119.27118
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("2_cranked")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="GameOver" type="Control" parent="Root" unique_id=216227001]
 visible = false

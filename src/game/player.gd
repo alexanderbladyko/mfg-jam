@@ -5,9 +5,11 @@ signal hp_changed(hp: int, max_hp: int)
 signal died
 signal eleven_hit
 signal ability_ready_changed(is_ready: bool)
+signal parry_count_changed(count: int)
 
 const MOUSE_DEADZONE := 8.0
 const SHOT_SPAWN_OFFSET := 34.0
+const PARRY_GOAL := 11
 
 @export var params: PlayerParams
 @export var abilities: Array[PlayerAbility] = []
@@ -17,6 +19,7 @@ var max_hp: int = 0
 var move_speed: float = 0.0
 var is_dead: bool = false
 var ability_ready: bool = false
+var parry_count: int = 0
 
 var _parry_timer: float = 0.0
 var _is_invulnerable: bool = false
@@ -24,8 +27,8 @@ var _movement_enabled: bool = true
 
 var _invuln_timer: float = 0.0
 var _last_parry_beat: int = -1
+var _parry_beat: int = -1
 
-var _successful_beats_count: int = 0
 var _abilities: Array[PlayerAbility] = []
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -44,6 +47,7 @@ func _ready() -> void:
 	hp = max_hp
 	hp_changed.emit(hp, max_hp)
 	ability_ready_changed.emit(ability_ready)
+	parry_count_changed.emit(parry_count)
 
 
 func get_abilities() -> Array[PlayerAbility]:
@@ -57,6 +61,11 @@ func set_movement_enabled(value: bool) -> void:
 func set_ability_ready(value: bool) -> void:
 	ability_ready = value
 	ability_ready_changed.emit(ability_ready)
+
+
+func _set_parry_count(value: int) -> void:
+	parry_count = value
+	parry_count_changed.emit(parry_count)
 
 
 func set_invulnerability(value: bool) -> void:
@@ -120,14 +129,7 @@ func _try_parry() -> void:
 	var beat := Arena.current.conductor.beat_index
 	if not in_parry_window() or beat == _last_parry_beat:
 		return
-	_successful_beats_count += 1
-	
-	if _successful_beats_count == 11:
-		_successful_beats_count = 0
-		set_ability_ready(true)
-		eleven_hit.emit()
-
-	_last_parry_beat = beat
+	_parry_beat = beat
 	_parry_timer = params.parry_active_time
 	_sweep()
 
@@ -135,6 +137,18 @@ func _try_parry() -> void:
 func parry_now() -> void:
 	_parry_timer = params.parry_active_time
 	_sweep()
+
+
+## Counts the beat only once, and only while the ultimate is not waiting to be used.
+func _credit_parry() -> void:
+	if ability_ready or _parry_beat < 0 or _parry_beat == _last_parry_beat:
+		return
+	_last_parry_beat = _parry_beat
+	_set_parry_count(parry_count + 1)
+	if parry_count == PARRY_GOAL:
+		_set_parry_count(0)
+		set_ability_ready(true)
+		eleven_hit.emit()
 
 
 func _use_ability() -> void:
@@ -150,10 +164,14 @@ func shoot_dir(scene: PackedScene, dir: Vector2) -> void:
 
 
 func _sweep() -> void:
+	var hits := 0
 	for area in parry_zone.get_overlapping_areas():
 		if area is Projectile and (area as Projectile).team == Projectile.Team.ENEMY:
 			(area as Projectile).parry()
 			Arena.current.on_projectile_parried(area.global_position)
+			hits += 1
+	if hits > 0:
+		_credit_parry()
 
 
 func take_damage(amount: int, _from: Node = null) -> void:
