@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://chue5wxxlsntu" path="res://src/game/projectile.gd" id="1_proj"]
+[ext_resource type="Texture2D" uid="uid://bynn4f7w54rcg" path="res://assets/sprites/laser_projectile.webp" id="2_lazer"]
+[ext_resource type="PackedScene" uid="uid://6afyova71p7p" path="res://src/game/hero_projectile.tscn" id="3_hero"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lazer"]
+radius = 9.0
+
+[node name="LazerProjectile" type="Area2D" unique_id=1038472615]
+collision_layer = 4
+script = ExtResource("1_proj")
+speed = 520.0
+parried_scene = ExtResource("3_hero")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1744920388]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_lazer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2019470583]
+shape = SubResource("CircleShape2D_lazer")

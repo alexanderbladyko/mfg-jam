@@ -1,8 +1,8 @@
 class_name Enemy
 extends Node2D
 
-const PROJECTILE := preload("res://src/game/projectile.tscn")
-
+@export var projectile_scene: PackedScene = preload("res://src/game/projectile.tscn")
+@export var kind: WaveParams.Kind = WaveParams.Kind.SCOUT
 @export var max_hp: int = 2
 @export var abilities: Array[Ability] = []
 
@@ -40,7 +40,7 @@ func to_player() -> Vector2:
 
 
 func shoot_dir(dir: Vector2) -> void:
-	Projectile.spawn(PROJECTILE, global_position + dir * 30.0, dir)
+	Projectile.spawn(projectile_scene, global_position + dir * 30.0, dir)
 	Sfx.play(Sfx.ENEMY_SHOOT, -6.0, randf_range(0.94, 1.06))
 
 

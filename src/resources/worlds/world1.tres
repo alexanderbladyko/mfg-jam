@@ -6,18 +6,20 @@
 
 [sub_resource type="Resource" id="Resource_rwm7f"]
 script = ExtResource("3_aurws")
-enemies = Array[int]([0, 0, 0, 0, 0, 0, 0, 0])
 time = 2.0
+scouts = 3
 
 [sub_resource type="Resource" id="Resource_fbysv"]
 script = ExtResource("3_aurws")
-enemies = Array[int]([0, 1, 0, 0, 1, 0])
-time = 14.0
+time = 15.0
+scouts = 4
+snipers = 1
 
 [sub_resource type="Resource" id="Resource_c6f07"]
 script = ExtResource("3_aurws")
-enemies = Array[int]([1, 0, 1, 1, 0, 0, 0, 0])
-time = 28.0
+time = 30.0
+scouts = 5
+snipers = 2
 
 [sub_resource type="Resource" id="Resource_oxdwn"]
 script = ExtResource("2_0abxw")

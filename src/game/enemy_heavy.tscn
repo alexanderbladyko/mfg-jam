@@ -11,6 +11,7 @@ radius = 53.0
 
 [node name="EnemyHeavy" type="Node2D" unique_id=1374609881]
 script = ExtResource("1_enemy")
+kind = 2
 max_hp = 8
 abilities = Array[ExtResource("2_ability")]([ExtResource("4_drift"), ExtResource("5_spread")])
 

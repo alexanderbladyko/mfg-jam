@@ -13,7 +13,7 @@ var wave: int = 0
 var running: bool = true
 
 var _time: float = 0.0
-
+var _spawn_timer: float = 0.0
 var _arena: Arena = null
 
 
@@ -25,30 +25,56 @@ func stop() -> void:
 	running = false
 
 
-func _waves() -> Array[WaveParams]:
-	if _arena and _arena.world_params and _arena.world_params.spawner:
-		return _arena.world_params.spawner.waves
-	return []
+func alive(kind: WaveParams.Kind) -> int:
+	var total := 0
+	for child in _arena.enemies.get_children():
+		var enemy := child as Enemy
+		if enemy and enemy.kind == kind and not enemy.is_queued_for_deletion():
+			total += 1
+	return total
+
+
+func _params() -> SpawnerParams:
+	if _arena and _arena.world_params:
+		return _arena.world_params.spawner
+	return null
 
 
 func _process(delta: float) -> void:
-	if not running or _arena == null:
+	if not running or _arena == null or _arena.is_over:
 		return
-	var waves := _waves()
-	if wave >= waves.size():
+	var params := _params()
+	if params == null:
 		return
 	_time += delta
+	_advance_waves(params.waves)
+	_spawn_timer -= delta
+	if _spawn_timer > 0.0:
+		return
+	var current := _current_wave(params.waves)
+	if current == null:
+		return
+	for kind: WaveParams.Kind in SCENES:
+		if alive(kind) < current.count(kind):
+			_spawn(kind)
+			_spawn_timer = maxf(params.spawn_interval, 0.0)
+			return
+
+
+func _advance_waves(waves: Array[WaveParams]) -> void:
 	while wave < waves.size() and _time >= waves[wave].time:
-		_spawn_wave(waves[wave])
 		wave += 1
 		wave_started.emit(wave)
 
 
-func _spawn_wave(params: WaveParams) -> void:
-	for kind in params.enemies:
-		var e := (SCENES[kind] as PackedScene).instantiate() as Enemy
-		e.position = _random_spot()
-		_arena.enemies.add_child(e)
+func _current_wave(waves: Array[WaveParams]) -> WaveParams:
+	return waves[wave - 1] if wave > 0 else null
+
+
+func _spawn(kind: WaveParams.Kind) -> void:
+	var enemy := (SCENES[kind] as PackedScene).instantiate() as Enemy
+	enemy.position = _random_spot()
+	_arena.enemies.add_child(enemy)
 
 
 func _random_spot() -> Vector2:
