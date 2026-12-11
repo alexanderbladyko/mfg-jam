@@ -41,6 +41,7 @@ func to_player() -> Vector2:
 
 func shoot_dir(dir: Vector2) -> void:
 	Projectile.spawn(PROJECTILE, global_position + dir * 30.0, dir)
+	Sfx.play(Sfx.ENEMY_SHOOT, -6.0, randf_range(0.94, 1.06))
 
 
 func take_damage(amount: int, _from: Node = null) -> void:

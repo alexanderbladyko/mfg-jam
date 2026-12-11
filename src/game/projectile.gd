@@ -47,6 +47,7 @@ func _physics_process(delta: float) -> void:
 
 
 func parry() -> void:
+	Sfx.play(Sfx.PARRY)
 	spawn(parried_scene, global_position, Vector2.from_angle(global_rotation + PI))
 	queue_free()
 

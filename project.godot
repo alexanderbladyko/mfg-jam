@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://ctcsskq1485cy"
 [autoload]
 
 Progress="*res://src/services/progress.gd"
+Sfx="*res://src/services/sfx.gd"
 
 [display]
 

@@ -139,7 +139,6 @@ func parry_now() -> void:
 	_sweep()
 
 
-## Counts the beat only once, and only while the ultimate is not waiting to be used.
 func _credit_parry() -> void:
 	if ability_ready or _parry_beat < 0 or _parry_beat == _last_parry_beat:
 		return
@@ -155,6 +154,7 @@ func _use_ability() -> void:
 	if is_dead or not ability_ready:
 		return
 	set_ability_ready(false)
+	Sfx.play(Sfx.PARRY)
 	for ability in _abilities:
 		ability.on_activate()
 
@@ -177,6 +177,7 @@ func _sweep() -> void:
 func take_damage(amount: int, _from: Node = null) -> void:
 	if is_dead or _is_protected():
 		return
+	Sfx.play(Sfx.PLAYER_HIT)
 	hp = maxi(hp - amount, 0)
 	_invuln_timer = params.invulnerable_time
 	hp_changed.emit(hp, max_hp)
