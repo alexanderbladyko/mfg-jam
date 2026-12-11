@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="AbilityStatUpgrade" format=3 uid="uid://d2yu888hpflds"]
 
 [ext_resource type="Script" uid="uid://dgbhfuaxrycq4" path="res://src/resources/ability_stat_upgrade.gd" id="1_ability_stat"]
-[ext_resource type="Texture2D" uid="uid://bl5oxis7mavlb" path="res://assets/sprites/ability_slowmo.png" id="1_jvxtx"]
+[ext_resource type="Texture2D" uid="uid://d182tflshmbct" path="res://assets/sprites/icon-slowmo.webp" id="1_jvxtx"]
 
 [resource]
 script = ExtResource("1_ability_stat")

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="AbilityStatUpgrade" format=3 uid="uid://de2iy8i7xtf5h"]
 
 [ext_resource type="Script" uid="uid://dgbhfuaxrycq4" path="res://src/resources/ability_stat_upgrade.gd" id="1_ability_stat"]
-[ext_resource type="Texture2D" uid="uid://bipnjjuunstta" path="res://assets/sprites/ability_11.png" id="1_pwfta"]
+[ext_resource type="Texture2D" uid="uid://dnsuy427x3p7w" path="res://assets/sprites/icon-11.webp" id="1_pwfta"]
 
 [resource]
 script = ExtResource("1_ability_stat")

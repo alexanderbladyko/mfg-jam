@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://ds1pou8ctk21c"]
 
+[ext_resource type="Texture2D" uid="uid://cl3qxq0ev857q" path="res://assets/sprites/icon-speed.webp" id="1_0mgpl"]
 [ext_resource type="Script" uid="uid://chw2exfceojw2" path="res://src/resources/stat_upgrade.gd" id="1_stat"]
 
 [resource]
@@ -9,3 +10,4 @@ amount = 25.0
 id = "give_speed_1"
 price = 15
 description = "+25 to movement speed"
+icon = ExtResource("1_0mgpl")

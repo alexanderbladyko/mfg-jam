@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqolktuqibdq4" path="res://src/resources/upgrade.gd" id="1_upgrade"]
 [ext_resource type="Resource" uid="uid://dilqxxldjllov" path="res://src/resources/abilities/eleven_shot.tres" id="2_ability"]
-[ext_resource type="Texture2D" uid="uid://bipnjjuunstta" path="res://assets/sprites/ability_11.png" id="2_kgq35"]
+[ext_resource type="Texture2D" uid="uid://dnsuy427x3p7w" path="res://assets/sprites/icon-11.webp" id="2_kgq35"]
 
 [resource]
 script = ExtResource("1_upgrade")
