@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://temyv8ysrki4"]
+
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_rn328"]
+[ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_qecqb"]
+[ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_4v7et"]
+[ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_f7g1v"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="5_sguee"]
+
+[sub_resource type="Resource" id="Resource_nvspj"]
+script = ExtResource("1_rn328")
+speaker = " Sergeant"
+portrait = ExtResource("2_qecqb")
+text_box = ExtResource("3_4v7et")
+voice = ExtResource("4_f7g1v")
+text = "Now, Number 11, we have a special move in these disguised ships. 
+Crank the [RMB] lever for your starter move, this ability can be changed after training and is charged after 11 parries.
+"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[resource]
+script = ExtResource("5_sguee")
+lines = Array[ExtResource("1_rn328")]([SubResource("Resource_nvspj")])
+metadata/_custom_type_script = "uid://bvcngbpigiv71"

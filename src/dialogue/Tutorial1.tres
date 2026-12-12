@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://tvas043gbm0d"]
+
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_ohrla"]
+[ext_resource type="Texture2D" uid="uid://34f60yv0wg4j" path="res://src/dialogue/Assets/Assets/sergeant talk.png" id="2_ect4o"]
+[ext_resource type="Texture2D" uid="uid://b2ec22dx8ibtk" path="res://src/dialogue/Assets/Assets/Sergeant-box.png" id="3_6pd0i"]
+[ext_resource type="AudioStream" uid="uid://c0wkf1whtal0n" path="res://src/dialogue/Assets/Assets/sergent_voiceclip.wav" id="4_jm12u"]
+[ext_resource type="Texture2D" uid="uid://t6pir6ogcrcs" path="res://src/dialogue/Assets/Assets/Surprised-eneles.png" id="5_i62tn"]
+[ext_resource type="Texture2D" uid="uid://d06a7380v5xux" path="res://src/dialogue/Assets/Assets/Eneles-box.png" id="6_j64lx"]
+[ext_resource type="AudioStream" uid="uid://ddhoqn5kpk1cs" path="res://src/dialogue/Assets/Assets/eneles_voiceclip.wav" id="7_2akaq"]
+[ext_resource type="Texture2D" uid="uid://cklcl5an21jrr" path="res://src/dialogue/Assets/Assets/...Sergeant.png" id="8_a0tka"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="9_thh3f"]
+
+[sub_resource type="Resource" id="Resource_7vtiw"]
+script = ExtResource("1_ohrla")
+speaker = " Sergeant"
+portrait = ExtResource("2_ect4o")
+text_box = ExtResource("3_6pd0i")
+voice = ExtResource("4_jm12u")
+text = "Can you hear me Cadet 11? I repeat, can you hear me?"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_65wrv"]
+script = ExtResource("1_ohrla")
+speaker = " Eneles"
+portrait = ExtResource("5_i62tn")
+text_box = ExtResource("6_j64lx")
+voice = ExtResource("7_2akaq")
+text = "Hello? Alien Commander, is that you!? "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_fq0i7"]
+script = ExtResource("1_ohrla")
+speaker = " Sergeant"
+portrait = ExtResource("8_a0tka")
+text_box = ExtResource("3_6pd0i")
+text = " ... [sighs]"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_3pksr"]
+script = ExtResource("1_ohrla")
+speaker = " Sergeant"
+portrait = ExtResource("2_ect4o")
+text_box = ExtResource("3_6pd0i")
+voice = ExtResource("4_jm12u")
+text = "Yes, I’m on the receiver in the space pod. Before we begin training with the other cadets, you'll have to learn the basics. "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_2wr5d"]
+script = ExtResource("1_ohrla")
+speaker = " Sergeant"
+portrait = ExtResource("2_ect4o")
+text_box = ExtResource("3_6pd0i")
+voice = ExtResource("4_jm12u")
+text = " I assume you’ve done piloting before, correct? 
+
+It’ll work the same here, just a bit jankier."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_jy13r"]
+script = ExtResource("1_ohrla")
+speaker = " Sergeant"
+portrait = ExtResource("2_ect4o")
+text_box = ExtResource("3_6pd0i")
+voice = ExtResource("4_jm12u")
+text = "We’ll start off by moving to this zone"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[resource]
+script = ExtResource("9_thh3f")
+lines = Array[ExtResource("1_ohrla")]([SubResource("Resource_7vtiw"), SubResource("Resource_65wrv"), SubResource("Resource_fq0i7"), SubResource("Resource_3pksr"), SubResource("Resource_2wr5d"), SubResource("Resource_jy13r")])
+metadata/_custom_type_script = "uid://bvcngbpigiv71"

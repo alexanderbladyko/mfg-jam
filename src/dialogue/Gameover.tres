@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bewkrbx7etqd2"]
 
 [ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_fm64u"]
-[ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_qc0yr"]
+[ext_resource type="Texture2D" uid="uid://cco4qqfpdpj2b" path="res://src/dialogue/Assets/Assets/Squeezeeye-Sergeant.png" id="2_g1ff6"]
 [ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="2_xb42n"]
 [ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_jen5i"]
 [ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_x0mwp"]
@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_pqu4l"]
 script = ExtResource("1_fm64u")
 speaker = " Sergeant"
-portrait = ExtResource("2_qc0yr")
+portrait = ExtResource("2_g1ff6")
 text_box = ExtResource("3_jen5i")
 voice = ExtResource("4_x0mwp")
 text = " Cadet!! Don’t die out there! Come on, get yourself patched up."

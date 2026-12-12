@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://ba7k0vqy6am4p"]
+
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_3fqqg"]
+[ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_lrcyh"]
+[ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_djcmf"]
+[ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_v33r2"]
+[ext_resource type="Texture2D" uid="uid://w88a4hlw2xlh" path="res://src/dialogue/Assets/Assets/Chuffed-eneles.png" id="5_l56q3"]
+[ext_resource type="Texture2D" uid="uid://d25sjjfcahs2u" path="res://src/dialogue/Assets/Eneles-box.png" id="6_jgyj5"]
+[ext_resource type="AudioStream" uid="uid://d0pulslhbunqy" path="res://src/dialogue/Assets/eneles_voiceclip.wav" id="7_ja4xx"]
+[ext_resource type="Texture2D" uid="uid://c4xq1o8wrgp4b" path="res://src/dialogue/Assets/Assets/sweating-seargeant.png" id="8_ji0oi"]
+[ext_resource type="Texture2D" uid="uid://b2ec22dx8ibtk" path="res://src/dialogue/Assets/Assets/Sergeant-box.png" id="9_q80vy"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="10_xs34g"]
+
+[sub_resource type="Resource" id="Resource_dwgc8"]
+script = ExtResource("1_3fqqg")
+speaker = " Sergeant"
+portrait = ExtResource("2_lrcyh")
+text_box = ExtResource("3_djcmf")
+voice = ExtResource("4_v33r2")
+text = " Acceptable work, Cadet."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_3oy44"]
+script = ExtResource("1_3fqqg")
+speaker = " Eneles"
+portrait = ExtResource("5_l56q3")
+text_box = ExtResource("6_jgyj5")
+voice = ExtResource("7_ja4xx")
+text = "Why thank you Sheriff!!
+"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_c0g73"]
+script = ExtResource("1_3fqqg")
+speaker = " Sergeant"
+portrait = ExtResource("8_ji0oi")
+text_box = ExtResource("9_q80vy")
+voice = ExtResource("4_v33r2")
+text = "...Where on Zarix did you get Sheriff from?"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_j3bew"]
+script = ExtResource("1_3fqqg")
+speaker = " Sergeant"
+portrait = ExtResource("2_lrcyh")
+text_box = ExtResource("9_q80vy")
+voice = ExtResource("4_v33r2")
+text = "Nevermind that, there’s only one more thing to tell you before you train — come with me."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[resource]
+script = ExtResource("10_xs34g")
+lines = Array[ExtResource("1_3fqqg")]([SubResource("Resource_dwgc8"), SubResource("Resource_3oy44"), SubResource("Resource_c0g73"), SubResource("Resource_j3bew")])
+metadata/_custom_type_script = "uid://bvcngbpigiv71"
