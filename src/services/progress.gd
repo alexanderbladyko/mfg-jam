@@ -9,6 +9,7 @@ const WORLD_COUNT := 3
 var currency: int = 0
 var unlocked_upgrades: Array[String] = []
 var selected_ability: String = ""
+var seen_dialogues: Array[String] = []
 var has_profile: bool = false
 
 var unlocked_worlds: int = 1
@@ -59,6 +60,20 @@ func select_ability(id: String) -> bool:
 	return true
 
 
+func has_seen_dialogue(id: String) -> bool:
+	return seen_dialogues.has(id.to_lower())
+
+
+func mark_dialogue_seen(id: String) -> bool:
+	var key := id.to_lower()
+	if key.is_empty() or seen_dialogues.has(key):
+		return false
+	seen_dialogues.append(key)
+	save()
+	changed.emit()
+	return true
+
+
 func is_world_unlocked(index: int) -> bool:
 	return index >= 1 and index <= unlocked_worlds
 
@@ -90,6 +105,7 @@ func save() -> void:
 		"currency": currency,
 		"unlocked_upgrades": unlocked_upgrades,
 		"selected_ability": selected_ability,
+		"seen_dialogues": seen_dialogues,
 		"unlocked_worlds": unlocked_worlds,
 		"selected_world": selected_world,
 	}, "\t"))
@@ -110,6 +126,10 @@ func load_profile() -> void:
 	for id: Variant in data.get("unlocked_upgrades", []):
 		if typeof(id) == TYPE_STRING and not unlocked_upgrades.has(id):
 			unlocked_upgrades.append(id)
+	seen_dialogues.clear()
+	for id: Variant in data.get("seen_dialogues", []):
+		if typeof(id) == TYPE_STRING and not seen_dialogues.has(id):
+			seen_dialogues.append(id)
 	unlocked_worlds = clampi(int(data.get("unlocked_worlds", 1)), 1, WORLD_COUNT)
 	selected_world = clampi(int(data.get("selected_world", 1)), 1, unlocked_worlds)
 	selected_ability = str(data.get("selected_ability", ""))
@@ -122,6 +142,7 @@ func reset() -> void:
 	unlocked_worlds = 1
 	selected_world = 1
 	unlocked_upgrades.clear()
+	seen_dialogues.clear()
 	selected_ability = ""
 	grant_defaults()
 	save()

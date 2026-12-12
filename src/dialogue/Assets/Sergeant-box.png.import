@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://t006cnrfv2if"
-path="res://.godot/imported/Sergeant-box.png-1cf5c7e40bef7606e9f28226aa473dc5.ctex"
+path="res://.godot/imported/Sergeant-box.png-07a3b434fad7c9c49e51e523c757c8ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Yana stuff (idk where to put sry)/Assets/Sergeant-box.png"
-dest_files=["res://.godot/imported/Sergeant-box.png-1cf5c7e40bef7606e9f28226aa473dc5.ctex"]
+source_file="res://src/dialogue/Assets/Sergeant-box.png"
+dest_files=["res://.godot/imported/Sergeant-box.png-07a3b434fad7c9c49e51e523c757c8ab.ctex"]
 
 [params]
 

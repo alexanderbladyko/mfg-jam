@@ -1,18 +1,29 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bvdesv6aiem8f"]
 
-[ext_resource type="Script" path="res://src/scenes/components/upgrade_button.gd" id="1_upg_btn"]
+[ext_resource type="Script" uid="uid://bndidi8omu1x0" path="res://src/scenes/components/upgrade_button.gd" id="1_upg_btn"]
+[ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="2_gbo07"]
 
-[node name="UpgradeButton" type="VBoxContainer"]
+[node name="UpgradeButton" type="VBoxContainer" unique_id=274470988]
 theme_override_constants/separation = 4
 script = ExtResource("1_upg_btn")
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=1811360541]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
-expand_icon = true
 icon_alignment = 1
+expand_icon = true
 
-[node name="Price" type="Label" parent="."]
+[node name="Price2" type="Label" parent="." unique_id=400304477]
 layout_mode = 2
-horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_gbo07")
+text = "Price:"
+
+[node name="Price" type="Label" parent="Price2" unique_id=707763006]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 21.0
+offset_right = 94.0
+offset_bottom = 44.0
+theme_override_fonts/font = ExtResource("2_gbo07")
 text = "0"
+horizontal_alignment = 1

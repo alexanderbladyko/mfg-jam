@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bq7cgf36ixqgj"]
 
 [ext_resource type="Script" uid="uid://dgqxloqystt5c" path="res://src/menu.gd" id="1_t5igk"]
+[ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="2_cyxwt"]
 [ext_resource type="PackedScene" uid="uid://1sisgcvugln4" path="res://src/scenes/components/sfx_slider.tscn" id="2_ts47l"]
 [ext_resource type="PackedScene" uid="uid://cbko2ppritlsw" path="res://src/scenes/components/music_slider.tscn" id="3_cyxwt"]
 
@@ -23,6 +24,7 @@ offset_left = 303.0
 offset_top = 298.0
 offset_right = 843.0
 offset_bottom = 379.0
+theme_override_fonts/font = ExtResource("2_cyxwt")
 text = "NEW GAME"
 
 [node name="ContinueButton" type="Button" parent="." unique_id=1388065801]
@@ -31,6 +33,7 @@ offset_left = 303.0
 offset_top = 196.0
 offset_right = 843.0
 offset_bottom = 277.0
+theme_override_fonts/font = ExtResource("2_cyxwt")
 text = "CONTINUE"
 
 [node name="SfxSlider" parent="." unique_id=855824940 instance=ExtResource("2_ts47l")]

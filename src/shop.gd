@@ -16,6 +16,7 @@ func _ready() -> void:
 	_build_ability_list()
 	_refresh()
 	description_label.text = ""
+	Dialogue.start_dialogue_once.call_deferred("skill_tree")
 
 
 func _build_ability_list() -> void:

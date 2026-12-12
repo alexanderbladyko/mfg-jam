@@ -7,6 +7,11 @@ const SELECTED_SCALE := 1.5
 
 var _base_size: Vector2 = Vector2.ZERO
 
+const WORLD_NAMES = [
+	"EASY",
+	"HARD",
+	"INSANE",
+]
 
 func _ready() -> void:
 	_base_size = custom_minimum_size
@@ -16,8 +21,8 @@ func _ready() -> void:
 
 
 func _refresh() -> void:
-	var blocked = "\nBeat WORLD %d to unlock" % (world_index - 1) if not Progress.is_world_unlocked(world_index) else ""
-	text = "WORLD %d %s" % [world_index, blocked]
+	var blocked = "\nBeat %s to unlock" % WORLD_NAMES[world_index - 1] if not Progress.is_world_unlocked(world_index) else ""
+	text = "%s %s" % [WORLD_NAMES[world_index - 1], blocked]
 	disabled = not Progress.is_world_unlocked(world_index)
 	var selected := Progress.selected_world == world_index
 	custom_minimum_size = _base_size * (SELECTED_SCALE if selected else 1.0)

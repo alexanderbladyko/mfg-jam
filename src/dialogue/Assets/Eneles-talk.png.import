@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d25sjjfcahs2u"
-path="res://.godot/imported/Eneles-box.png-4b97360802f95a9099b1b3e22ac92960.ctex"
+uid="uid://br00ttfnn7ej8"
+path="res://.godot/imported/Eneles-talk.png-6b133b44c21fda7a9c05ab25730670bc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Yana stuff (idk where to put sry)/Assets/Eneles-box.png"
-dest_files=["res://.godot/imported/Eneles-box.png-4b97360802f95a9099b1b3e22ac92960.ctex"]
+source_file="res://src/dialogue/Assets/Eneles-talk.png"
+dest_files=["res://.godot/imported/Eneles-talk.png-6b133b44c21fda7a9c05ab25730670bc.ctex"]
 
 [params]
 

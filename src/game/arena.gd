@@ -17,9 +17,11 @@ signal game_over(final_score: int, timeout: bool)
 
 var score: int = 0
 var is_over: bool = false
+var won: bool = false
 var time_left: float = 0.0
 var timer_running: bool = true
 var _exit_timer: float = 0.0
+var _leaving: bool = false
 
 @onready var music: AudioStreamPlayer = $AudioStreamPlayer
 @onready var conductor: Conductor = $Conductor
@@ -79,7 +81,12 @@ func stop_timer() -> void:
 
 
 func exit_to_shop() -> void:
+	if _leaving:
+		return
+	_leaving = true
 	_exit_timer = 0.0
+	if won:
+		await Dialogue.start_dialogue("worldclear")
 	get_tree().change_scene_to_file(shop_scene)
 
 
@@ -113,6 +120,7 @@ func _finish(timeout: bool = false) -> void:
 	if is_over:
 		return
 	is_over = true
+	won = timeout
 	conductor.running = false
 	spawner.stop()
 	Progress.add_money(floori(score * world_params.score_to_money))

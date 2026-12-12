@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://d0pulslhbunqy"
-path="res://.godot/imported/eneles_voiceclip.wav-53d329d058342a2fbcf4ee016ce1a1b3.sample"
+path="res://.godot/imported/eneles_voiceclip.wav-921d92e83cb0ab83a04951d1fbd9d3f7.sample"
 
 [deps]
 
-source_file="res://Yana stuff (idk where to put sry)/Assets/eneles_voiceclip.wav"
-dest_files=["res://.godot/imported/eneles_voiceclip.wav-53d329d058342a2fbcf4ee016ce1a1b3.sample"]
+source_file="res://src/dialogue/Assets/eneles_voiceclip.wav"
+dest_files=["res://.godot/imported/eneles_voiceclip.wav-921d92e83cb0ab83a04951d1fbd9d3f7.sample"]
 
 [params]
 

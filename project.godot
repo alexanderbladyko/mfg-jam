@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://ctcsskq1485cy"
 
 Progress="*res://src/services/progress.gd"
 Sfx="*res://src/services/sfx.gd"
+Dialogue="*res://src/services/dialogue.gd"
 
 [display]
 

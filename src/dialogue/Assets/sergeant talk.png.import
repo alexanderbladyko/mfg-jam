@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn7c0a3ul20gu"
-path="res://.godot/imported/sergeant talk.png-8d1e01f18a42b1c278625fbba3d9533c.ctex"
+path="res://.godot/imported/sergeant talk.png-070b815b7f4949ebf5db41d84e59a3ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Yana stuff (idk where to put sry)/Assets/sergeant talk.png"
-dest_files=["res://.godot/imported/sergeant talk.png-8d1e01f18a42b1c278625fbba3d9533c.ctex"]
+source_file="res://src/dialogue/Assets/sergeant talk.png"
+dest_files=["res://.godot/imported/sergeant talk.png-070b815b7f4949ebf5db41d84e59a3ab.ctex"]
 
 [params]
 

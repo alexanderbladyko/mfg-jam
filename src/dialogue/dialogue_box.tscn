@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bofxij0hbqoim"]
+
+[ext_resource type="Script" uid="uid://dok8f6022rven" path="res://src/dialogue/dialogue_box.gd" id="1_box"]
+[ext_resource type="Texture2D" uid="uid://d25sjjfcahs2u" path="res://src/dialogue/Assets/Eneles-box.png" id="2_jng1k"]
+[ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="3_a453g"]
+[ext_resource type="Texture2D" uid="uid://br00ttfnn7ej8" path="res://src/dialogue/Assets/Eneles-talk.png" id="4_8kpfi"]
+[ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="5_a453g"]
+
+[node name="DialogueBox" type="CanvasLayer" unique_id=1306382535]
+process_mode = 3
+layer = 100
+script = ExtResource("1_box")
+
+[node name="BoxBg" type="TextureRect" parent="." unique_id=1161704211]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_jng1k")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=283023917]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_8kpfi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextLabel" type="RichTextLabel" parent="." unique_id=1422899382]
+anchors_preset = -1
+anchor_left = 0.1354
+anchor_top = 0.7592
+anchor_right = 0.6849
+anchor_bottom = 0.946
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 0.7343883, 0.46987188, 1)
+theme_override_fonts/normal_font = ExtResource("3_a453g")
+theme_override_font_sizes/normal_font_size = 18
+text = "Hello hello"
+
+[node name="Catcher" type="Control" parent="." unique_id=1073504438]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Voice" type="AudioStreamPlayer" parent="." unique_id=221697238]
+stream = ExtResource("5_a453g")
+bus = &"SFX"
+
+[connection signal="gui_input" from="Catcher" to="." method="_on_catcher_gui_input"]

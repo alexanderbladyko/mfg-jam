@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c1rng0wgdgw56"
-path="res://.godot/imported/PlayerSansMono8x8-Italic.otf-b8ebfd66921d849240c3ca3bc9bde10c.fontdata"
+path="res://.godot/imported/PlayerSansMono8x8-Italic.otf-d358b1434b74820bb30a0cd4527f652b.fontdata"
 
 [deps]
 
-source_file="res://Yana stuff (idk where to put sry)/Assets/PlayerSansMono8x8-Italic.otf"
-dest_files=["res://.godot/imported/PlayerSansMono8x8-Italic.otf-b8ebfd66921d849240c3ca3bc9bde10c.fontdata"]
+source_file="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf"
+dest_files=["res://.godot/imported/PlayerSansMono8x8-Italic.otf-d358b1434b74820bb30a0cd4527f652b.fontdata"]
 
 [params]
 

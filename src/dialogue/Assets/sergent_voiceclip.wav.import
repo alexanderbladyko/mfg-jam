@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dnxa38x6okhpn"
-path="res://.godot/imported/sergent_voiceclip.wav-17cfa85580965c81662d7a825ac465a3.sample"
+path="res://.godot/imported/sergent_voiceclip.wav-2c7c9192e16f8155574f57a1ceca9926.sample"
 
 [deps]
 
-source_file="res://Yana stuff (idk where to put sry)/Assets/sergent_voiceclip.wav"
-dest_files=["res://.godot/imported/sergent_voiceclip.wav-17cfa85580965c81662d7a825ac465a3.sample"]
+source_file="res://src/dialogue/Assets/sergent_voiceclip.wav"
+dest_files=["res://.godot/imported/sergent_voiceclip.wav-2c7c9192e16f8155574f57a1ceca9926.sample"]
 
 [params]
 

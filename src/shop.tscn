@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://b2au87sn6oaie"]
 
 [ext_resource type="Script" uid="uid://bipjgainyjsbp" path="res://src/shop.gd" id="1_shop"]
-[ext_resource type="PackedScene" path="res://src/scenes/components/upgrade_button.tscn" id="2_upg_btn"]
+[ext_resource type="Texture2D" uid="uid://dw6moc7mkjf0c" path="res://assets/sprites/Player.webp" id="2_1cjfr"]
+[ext_resource type="PackedScene" uid="uid://bvdesv6aiem8f" path="res://src/scenes/components/upgrade_button.tscn" id="2_upg_btn"]
+[ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="3_gf3jv"]
 [ext_resource type="AudioStream" uid="uid://dqy36bsukv5rl" path="res://assets/sounds/shop_theme!.mp3" id="3_ra5xc"]
-[ext_resource type="PackedScene" path="res://src/scenes/components/world_button.tscn" id="4_world_btn"]
+[ext_resource type="PackedScene" uid="uid://b27d60k041qrb" path="res://src/scenes/components/world_button.tscn" id="4_world_btn"]
 
 [node name="Control2" type="Control" unique_id=9087273]
 layout_mode = 3
@@ -14,6 +16,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_shop")
 
+[node name="Player" type="Sprite2D" parent="." unique_id=2023725407]
+position = Vector2(176, 234)
+scale = Vector2(0.26119402, 0.26119402)
+texture = ExtResource("2_1cjfr")
+
 [node name="CurrencyLabel" type="Label" parent="." unique_id=1463649204]
 layout_mode = 1
 anchors_preset = 1
@@ -23,91 +30,95 @@ offset_left = -127.0
 offset_top = 14.0
 offset_right = -49.0
 offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("3_gf3jv")
 text = "COINS 0"
 
 [node name="GiveHealth1" parent="." unique_id=709914376 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 712.0
-offset_top = 294.0
-offset_right = 808.0
-offset_bottom = 434.0
+offset_left = 722.0
+offset_top = 182.0
+offset_right = 818.0
+offset_bottom = 322.0
 upgrade_id = "give_health_1"
 
 [node name="GiveHealth2" parent="." unique_id=1423426938 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 814.0
-offset_top = 295.0
-offset_right = 910.0
-offset_bottom = 435.0
+offset_left = 840.0
+offset_top = 180.0
+offset_right = 936.0
+offset_bottom = 320.0
 upgrade_id = "give_health_2"
 
 [node name="GiveSpeed1" parent="." unique_id=752956620 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 537.0
-offset_top = 160.0
-offset_right = 633.0
-offset_bottom = 300.0
+offset_left = 403.0
+offset_top = 180.0
+offset_right = 499.0
+offset_bottom = 320.0
 upgrade_id = "give_speed_1"
 
 [node name="GiveSlowdown1" parent="." unique_id=1324424545 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 708.0
-offset_top = 164.0
-offset_right = 804.0
-offset_bottom = 287.0
+offset_left = 721.0
+offset_top = 31.0
+offset_right = 817.0
+offset_bottom = 154.0
 upgrade_id = "give_slowdown_1"
 
 [node name="GiveInvulnerability1" parent="." unique_id=203316546 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 538.0
-offset_top = 30.0
-offset_right = 634.0
-offset_bottom = 153.0
+offset_left = 408.0
+offset_top = 31.0
+offset_right = 504.0
+offset_bottom = 154.0
 upgrade_id = "give_invulnerability_1"
 
 [node name="GiveElevenShot2" parent="." unique_id=1833186021 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 540.0
-offset_top = 293.0
-offset_right = 636.0
-offset_bottom = 416.0
+offset_left = 401.0
+offset_top = 329.0
+offset_right = 497.0
+offset_bottom = 452.0
 upgrade_id = "give_eleven_shot_2"
 
 [node name="GiveSlowdown2" parent="." unique_id=1255473649 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 813.0
-offset_top = 162.0
-offset_right = 909.0
-offset_bottom = 285.0
+offset_left = 836.0
+offset_top = 29.0
+offset_right = 932.0
+offset_bottom = 152.0
 upgrade_id = "give_slowdown_2"
 
 [node name="GiveInvulnerability2" parent="." unique_id=1255314358 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 639.0
-offset_top = 30.0
-offset_right = 735.0
-offset_bottom = 153.0
+offset_left = 530.0
+offset_top = 31.0
+offset_right = 626.0
+offset_bottom = 154.0
 upgrade_id = "give_invulnerability_2"
 
 [node name="DescriptionLabel" type="Label" parent="." unique_id=2136185392]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 292.0
-offset_right = 363.0
-offset_bottom = 392.0
+offset_left = 673.0
+offset_top = 338.0
+offset_right = 1032.0
+offset_bottom = 438.0
+theme_override_fonts/font = ExtResource("3_gf3jv")
 autowrap_mode = 2
 
 [node name="WorldList" type="HBoxContainer" parent="." unique_id=1991000010]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
-anchor_top = 0.753
+anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 0.753
-offset_left = -578.0
-offset_top = -40.944
-offset_right = -148.0
-offset_bottom = 31.056
+anchor_bottom = 1.0
+offset_left = -657.0
+offset_top = -196.0
+offset_right = -45.0
+offset_bottom = -124.0
+mouse_filter = 2
 theme_override_constants/separation = 12
 alignment = 2
 
@@ -133,9 +144,13 @@ offset_left = -236.0
 offset_top = -109.0
 offset_right = -39.0
 offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_gf3jv")
 text = "PLAY"
 
 [node name="Button2" type="Button" parent="." unique_id=686670614]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -144,10 +159,12 @@ offset_left = -87.0
 offset_top = 46.0
 offset_right = -29.0
 offset_bottom = 101.0
+grow_horizontal = 0
 text = "+
 "
 
 [node name="Button3" type="Button" parent="." unique_id=138144622]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -156,6 +173,7 @@ offset_left = -167.0
 offset_top = 47.0
 offset_right = -109.0
 offset_bottom = 102.0
+grow_horizontal = 0
 text = "-"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1061841828]
@@ -165,11 +183,26 @@ parameters/looping = true
 
 [node name="AbilityListLabel" type="Label" parent="." unique_id=1991000002]
 layout_mode = 0
-offset_left = 66.0
-offset_top = 439.0
-offset_right = 466.0
-offset_bottom = 469.0
+offset_left = 82.0
+offset_top = 444.0
+offset_right = 482.0
+offset_bottom = 474.0
+theme_override_fonts/font = ExtResource("3_gf3jv")
 text = "ABILITY"
+
+[node name="AbilityListLabel2" type="Label" parent="." unique_id=362764081]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.2800001
+anchor_top = -14.667001
+anchor_right = 1.2800001
+anchor_bottom = -14.667001
+offset_left = -1392.56
+offset_top = 9514.217
+offset_right = -992.56006
+offset_bottom = 9544.217
+theme_override_fonts/font = ExtResource("3_gf3jv")
+text = "UPGRADES"
 
 [node name="AbilityList" type="HBoxContainer" parent="." unique_id=1991000003]
 layout_mode = 1
@@ -181,6 +214,7 @@ offset_top = -118.0
 offset_right = 826.0
 offset_bottom = -48.0
 grow_vertical = 0
+mouse_filter = 2
 theme_override_constants/separation = 48
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

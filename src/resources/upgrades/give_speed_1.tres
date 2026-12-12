@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_stat")
 stat = 1
-amount = 25.0
+amount = 40.0
 id = "give_speed_1"
 price = 15
-description = "+25 to movement speed"
+description = "+25% to movement speed"
 icon = ExtResource("1_0mgpl")

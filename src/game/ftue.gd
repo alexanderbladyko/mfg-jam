@@ -28,6 +28,7 @@ func _ready() -> void:
 
 
 func _start() -> void:
+	await Dialogue.start_dialogue("start")
 	_arena.spawner.stop()
 	_arena.stop_timer()
 	_arena.player.beat_sphere.hide()
@@ -40,6 +41,8 @@ func _start() -> void:
 
 
 func _process(delta: float) -> void:
+	if Dialogue.is_active:
+		return
 	match step:
 		Step.TO_ZONE:
 			if _arena.player.global_position.distance_to(zone.global_position) <= zone_radius:

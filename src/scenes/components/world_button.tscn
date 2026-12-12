@@ -1,11 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b27d60k041qrb"]
 
-[ext_resource type="Script" path="res://src/scenes/components/world_button.gd" id="1_world_btn"]
+[ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="1_dwkh4"]
+[ext_resource type="Script" uid="uid://bq80656wymima" path="res://src/scenes/components/world_button.gd" id="1_world_btn"]
 
-[node name="WorldButton" type="Button"]
+[node name="WorldButton" type="Button" unique_id=1315816765]
 custom_minimum_size = Vector2(110, 46)
 offset_right = 110.0
 offset_bottom = 46.0
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_dwkh4")
 text = "WORLD 1"
 script = ExtResource("1_world_btn")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
