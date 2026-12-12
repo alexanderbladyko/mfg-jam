@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bewkrbx7etqd2"]
+
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://Yana stuff (idk where to put sry)/DialogueLine.gd" id="1_fm64u"]
+[ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://Yana stuff (idk where to put sry)/Assets/sergeant talk.png" id="2_qc0yr"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://Yana stuff (idk where to put sry)/DialogueData.gd" id="2_xb42n"]
+[ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://Yana stuff (idk where to put sry)/Assets/Sergeant-box.png" id="3_jen5i"]
+[ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://Yana stuff (idk where to put sry)/Assets/sergent_voiceclip.wav" id="4_x0mwp"]
+
+[sub_resource type="Resource" id="Resource_pqu4l"]
+script = ExtResource("1_fm64u")
+speaker = " Sergeant"
+portrait = ExtResource("2_qc0yr")
+text_box = ExtResource("3_jen5i")
+voice = ExtResource("4_x0mwp")
+text = " Cadet!! Don’t die out there! Come on, get yourself patched up."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[resource]
+script = ExtResource("2_xb42n")
+lines = Array[ExtResource("1_fm64u")]([SubResource("Resource_pqu4l")])
+metadata/_custom_type_script = "uid://bvcngbpigiv71"

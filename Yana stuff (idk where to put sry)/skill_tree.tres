@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://b3k7lv03bbyvc"]
+
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://Yana stuff (idk where to put sry)/DialogueLine.gd" id="1_i4goo"]
+[ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://Yana stuff (idk where to put sry)/Assets/sergeant talk.png" id="2_g5ifm"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://Yana stuff (idk where to put sry)/DialogueData.gd" id="2_v0jn5"]
+[ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://Yana stuff (idk where to put sry)/Assets/Sergeant-box.png" id="3_u48hm"]
+[ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://Yana stuff (idk where to put sry)/Assets/sergent_voiceclip.wav" id="4_cyn57"]
+[ext_resource type="Texture2D" uid="uid://br00ttfnn7ej8" path="res://Yana stuff (idk where to put sry)/Assets/Eneles-talk.png" id="5_gla0g"]
+[ext_resource type="Texture2D" uid="uid://d25sjjfcahs2u" path="res://Yana stuff (idk where to put sry)/Assets/Eneles-box.png" id="6_gp7q2"]
+[ext_resource type="AudioStream" uid="uid://d0pulslhbunqy" path="res://Yana stuff (idk where to put sry)/Assets/eneles_voiceclip.wav" id="7_fiwe4"]
+
+[sub_resource type="Resource" id="Resource_2j225"]
+script = ExtResource("1_i4goo")
+speaker = " Sergeant"
+portrait = ExtResource("2_g5ifm")
+text_box = ExtResource("3_u48hm")
+voice = ExtResource("4_cyn57")
+text = " After training you get the chance to cash in all the points you got from showing off your skills, meaning each 100 points you get will be turned into 1 coin. Lucky you, having money in this economy.
+Use your coins to make your life easier and your planet better."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_t03v8"]
+script = ExtResource("1_i4goo")
+speaker = "Sergeant"
+portrait = ExtResource("2_g5ifm")
+text_box = ExtResource("3_u48hm")
+voice = ExtResource("4_cyn57")
+text = " Some abilities are locked until you purchase the one before it, so be mindful while purchasing, Cadet 11."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_i4goo"]
+script = ExtResource("1_i4goo")
+speaker = "Eneles "
+portrait = ExtResource("5_gla0g")
+text_box = ExtResource("6_gp7q2")
+voice = ExtResource("7_fiwe4")
+text = " I’ll do anything to be the top of our class Lord Sergeant!"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_v0jn5"]
+script = ExtResource("1_i4goo")
+speaker = " Sergeant"
+portrait = ExtResource("2_g5ifm")
+text_box = ExtResource("3_u48hm")
+voice = ExtResource("4_cyn57")
+text = " This isn’t a school, and it’s not lord either. Very creative aren’t you, Cadet. Now go on and train, you won’t get stronger without it. There will be 3 levels of difficulty for each session, so make sure you trade some coins for new abilities and bonuses."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[resource]
+script = ExtResource("2_v0jn5")
+lines = Array[ExtResource("1_i4goo")]([SubResource("Resource_2j225"), SubResource("Resource_t03v8"), SubResource("Resource_i4goo"), SubResource("Resource_v0jn5")])
+metadata/_custom_type_script = "uid://bvcngbpigiv71"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://tvas043gbm0d"]
+
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://Yana stuff (idk where to put sry)/DialogueLine.gd" id="1_dogoo"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://Yana stuff (idk where to put sry)/DialogueData.gd" id="2_pi35k"]
+
+[resource]
+script = ExtResource("2_pi35k")
+metadata/_custom_type_script = "uid://bvcngbpigiv71"
