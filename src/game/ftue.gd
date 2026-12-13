@@ -1,7 +1,7 @@
 class_name Ftue
 extends Node
 
-enum Step { TO_ZONE, WAIT_SHOT, WAIT_PARRY, WAIT_ABILITY, DONE }
+enum Step { BUSY, TO_ZONE, WAIT_SHOT, WAIT_PARRY, WAIT_ABILITY, LEAVING }
 
 @export var zone: Node2D
 @export var hint_label: Label
@@ -14,11 +14,18 @@ enum Step { TO_ZONE, WAIT_SHOT, WAIT_PARRY, WAIT_ABILITY, DONE }
 @export var finish_delay: float = 2.0
 @export var next_scene: String = "res://src/shop.tscn"
 
-var step: Step = Step.TO_ZONE
+@export_group("Dialogues")
+@export var intro_dialogue: String = "Tutorial1"
+@export var parry_dialogue: String = "Tutorial2"
+@export var parried_dialogue: String = "Tutorial3"
+@export var outro_dialogue: String = "Tutorial4"
+
+var step: Step = Step.BUSY
 
 var _arena: Arena = null
 var _enemy: Enemy = null
 var _finish_timer: float = 0.0
+var _dialogue_was_active: bool = false
 
 
 func _ready() -> void:
@@ -28,7 +35,6 @@ func _ready() -> void:
 
 
 func _start() -> void:
-	await Dialogue.start_dialogue("start")
 	_arena.spawner.stop()
 	_arena.stop_timer()
 	_arena.player.beat_sphere.hide()
@@ -37,27 +43,33 @@ func _start() -> void:
 		set_process(false)
 		return
 	zone.global_position = _arena.player.global_position + zone_offset
+	_hint("")
+
+	await _say(intro_dialogue)
+
+	step = Step.TO_ZONE
 	_hint("GO TO THE ZONE")
 
 
 func _process(delta: float) -> void:
 	if Dialogue.is_active:
+		_dialogue_was_active = true
 		return
+	if _dialogue_was_active:
+		_dialogue_was_active = false
+		return
+
 	match step:
 		Step.TO_ZONE:
 			if _arena.player.global_position.distance_to(zone.global_position) <= zone_radius:
 				_enter_zone()
 		Step.WAIT_PARRY:
 			if Input.is_action_just_pressed("parry"):
-				_arena.player.parry_now()
-				_set_frozen(false)
-				_kill_enemy()
-				_give_ability()
+				_parry()
 		Step.WAIT_ABILITY:
 			if Input.is_action_just_pressed("ultimate"):
-				step = Step.DONE
-				_finish_timer = finish_delay
-		Step.DONE:
+				_finish()
+		Step.LEAVING:
 			_finish_timer -= delta
 			if _finish_timer <= 0.0:
 				set_process(false)
@@ -65,12 +77,16 @@ func _process(delta: float) -> void:
 
 
 func _enter_zone() -> void:
-	step = Step.WAIT_SHOT
+	step = Step.BUSY
 	zone.hide()
+	_hint("")
+
+	await _say(parry_dialogue)
+
+	step = Step.WAIT_SHOT
 	_arena.player.set_movement_enabled(false)
 	_arena.player.parry_zone.area_entered.connect(_on_parry_zone_area_entered)
 	_spawn_enemy()
-	_hint("")
 
 
 func _on_parry_zone_area_entered(area: Area2D) -> void:
@@ -79,6 +95,30 @@ func _on_parry_zone_area_entered(area: Area2D) -> void:
 	step = Step.WAIT_PARRY
 	_hint("LMB TO PARRY")
 	_set_frozen(true)
+
+
+func _parry() -> void:
+	step = Step.BUSY
+	_arena.player.parry_now()
+	_set_frozen(false)
+	_kill_enemy()
+	_give_ability()
+	_hint("")
+
+	await _say(parried_dialogue)
+
+	step = Step.WAIT_ABILITY
+	_hint("RMB TO USE ABILITY")
+
+
+func _finish() -> void:
+	step = Step.BUSY
+	_hint("")
+
+	await _say(outro_dialogue)
+
+	step = Step.LEAVING
+	_finish_timer = finish_delay
 
 
 func _spawn_enemy() -> void:
@@ -94,10 +134,14 @@ func _kill_enemy() -> void:
 
 
 func _give_ability() -> void:
-	step = Step.WAIT_ABILITY
 	_arena.player.add_ability(ability)
 	_arena.player.set_ability_ready(true)
-	_hint("RMB TO USE ABILITY")
+
+
+func _say(id: String) -> void:
+	if id.is_empty():
+		return
+	await Dialogue.start_dialogue(id)
 
 
 func _set_frozen(value: bool) -> void:

@@ -7,7 +7,7 @@
 script = ExtResource("1_stat")
 amount = 10.0
 id = "give_health_2"
-price = 4
+price = 20
 description = "+10 to health"
 icon = ExtResource("1_5aw1f")
 requires = "give_health_1"
