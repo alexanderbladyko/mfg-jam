@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://dygusys3ub1yt"]
 
 [ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_nefki"]
+[ext_resource type="Texture2D" uid="uid://c332n84b7ya0u" path="res://assets/sprites/worldclear.PNG" id="2_awa4q"]
 [ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_iygtl"]
 [ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_awa4q"]
 [ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_anxyg"]
@@ -11,6 +12,7 @@ script = ExtResource("1_nefki")
 speaker = " Sergeant"
 portrait = ExtResource("2_iygtl")
 text_box = ExtResource("3_awa4q")
+background = ExtResource("2_awa4q")
 voice = ExtResource("4_anxyg")
 text = "Good work Cadet 11. Be sure to keep it up when you’re out on the field for real."
 metadata/_custom_type_script = "uid://bx80kibne0w4i"

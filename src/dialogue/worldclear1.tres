@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_hi0p5"]
 [ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="2_aaqft"]
+[ext_resource type="Texture2D" uid="uid://c332n84b7ya0u" path="res://assets/sprites/worldclear.PNG" id="2_pelfj"]
 [ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_rubtk"]
 [ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_xssr5"]
 [ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_uxv21"]
@@ -11,6 +12,7 @@ script = ExtResource("1_hi0p5")
 speaker = " Sergeant"
 portrait = ExtResource("2_rubtk")
 text_box = ExtResource("3_xssr5")
+background = ExtResource("2_pelfj")
 voice = ExtResource("4_uxv21")
 text = "Keep this up and you’ll be accepted as a proper starfighter in no time."
 metadata/_custom_type_script = "uid://bx80kibne0w4i"

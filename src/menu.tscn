@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="2_cyxwt"]
 [ext_resource type="PackedScene" uid="uid://1sisgcvugln4" path="res://src/scenes/components/sfx_slider.tscn" id="2_ts47l"]
 [ext_resource type="PackedScene" uid="uid://cbko2ppritlsw" path="res://src/scenes/components/music_slider.tscn" id="3_cyxwt"]
+[ext_resource type="Texture2D" uid="uid://c0xjadaalu7pw" path="res://assets/sprites/title_background.PNG" id="5_cyxwt"]
 
 [node name="Control" type="Control" unique_id=1146740931]
 layout_mode = 3
@@ -49,6 +50,14 @@ offset_left = 317.0
 offset_top = 502.0
 offset_right = -265.0
 offset_bottom = -122.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=220901509]
+layer = -1
+
+[node name="TitleBackground" type="Sprite2D" parent="CanvasLayer" unique_id=241263485]
+position = Vector2(566.8997, 273.75006)
+scale = Vector2(0.49711883, 0.4484757)
+texture = ExtResource("5_cyxwt")
 
 [connection signal="pressed" from="NewGameButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]
