@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="3_gf3jv"]
 [ext_resource type="AudioStream" uid="uid://dqy36bsukv5rl" path="res://assets/sounds/shop_theme!.mp3" id="3_ra5xc"]
 [ext_resource type="PackedScene" uid="uid://b27d60k041qrb" path="res://src/scenes/components/world_button.tscn" id="4_world_btn"]
+[ext_resource type="PackedScene" uid="uid://1sisgcvugln4" path="res://src/scenes/components/sfx_slider.tscn" id="7_57fcx"]
+[ext_resource type="PackedScene" uid="uid://cbko2ppritlsw" path="res://src/scenes/components/music_slider.tscn" id="8_3uhad"]
 
 [node name="Control2" type="Control" unique_id=9087273]
 layout_mode = 3
@@ -36,74 +38,74 @@ text = "COINS 0"
 
 [node name="GiveHealth1" parent="." unique_id=709914376 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 722.0
-offset_top = 182.0
-offset_right = 818.0
-offset_bottom = 322.0
+offset_left = 710.0
+offset_top = 225.0
+offset_right = 806.0
+offset_bottom = 365.0
 upgrade_id = "give_health_1"
 
 [node name="GiveHealth2" parent="." unique_id=1423426938 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 840.0
-offset_top = 180.0
-offset_right = 936.0
-offset_bottom = 320.0
+offset_left = 816.0
+offset_top = 226.0
+offset_right = 912.0
+offset_bottom = 366.0
 upgrade_id = "give_health_2"
 
 [node name="GiveSpeed1" parent="." unique_id=752956620 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 403.0
-offset_top = 180.0
-offset_right = 499.0
-offset_bottom = 320.0
+offset_left = 398.0
+offset_top = 218.0
+offset_right = 494.0
+offset_bottom = 358.0
 upgrade_id = "give_speed_1"
 
 [node name="GiveSlowdown1" parent="." unique_id=1324424545 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 721.0
-offset_top = 31.0
-offset_right = 817.0
-offset_bottom = 154.0
+offset_left = 708.0
+offset_top = 86.0
+offset_right = 804.0
+offset_bottom = 209.0
 upgrade_id = "give_slowdown_1"
 
 [node name="GiveInvulnerability1" parent="." unique_id=203316546 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 408.0
-offset_top = 31.0
-offset_right = 504.0
-offset_bottom = 154.0
+offset_left = 399.0
+offset_top = 80.0
+offset_right = 495.0
+offset_bottom = 203.0
 upgrade_id = "give_invulnerability_1"
 
 [node name="GiveElevenShot2" parent="." unique_id=1833186021 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 401.0
-offset_top = 329.0
-offset_right = 497.0
-offset_bottom = 452.0
+offset_left = 399.0
+offset_top = 354.0
+offset_right = 495.0
+offset_bottom = 477.0
 upgrade_id = "give_eleven_shot_2"
 
 [node name="GiveSlowdown2" parent="." unique_id=1255473649 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 836.0
-offset_top = 29.0
-offset_right = 932.0
-offset_bottom = 152.0
+offset_left = 813.0
+offset_top = 89.0
+offset_right = 909.0
+offset_bottom = 212.0
 upgrade_id = "give_slowdown_2"
 
 [node name="GiveInvulnerability2" parent="." unique_id=1255314358 instance=ExtResource("2_upg_btn")]
 layout_mode = 0
-offset_left = 530.0
-offset_top = 31.0
-offset_right = 626.0
-offset_bottom = 154.0
+offset_left = 505.0
+offset_top = 81.0
+offset_right = 601.0
+offset_bottom = 204.0
 upgrade_id = "give_invulnerability_2"
 
 [node name="DescriptionLabel" type="Label" parent="." unique_id=2136185392]
 layout_mode = 0
-offset_left = 673.0
-offset_top = 338.0
-offset_right = 1032.0
-offset_bottom = 438.0
+offset_left = 672.0
+offset_top = 348.0
+offset_right = 1031.0
+offset_bottom = 448.0
 theme_override_fonts/font = ExtResource("3_gf3jv")
 autowrap_mode = 2
 
@@ -179,6 +181,7 @@ text = "-"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1061841828]
 stream = ExtResource("3_ra5xc")
 autoplay = true
+bus = &"Music"
 parameters/looping = true
 
 [node name="AbilityListLabel" type="Label" parent="." unique_id=1991000002]
@@ -216,6 +219,20 @@ offset_bottom = -48.0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 48
+
+[node name="SfxSlider" parent="." unique_id=855824940 instance=ExtResource("7_57fcx")]
+layout_mode = 1
+offset_left = 403.0
+offset_top = 43.0
+offset_right = -382.0
+offset_bottom = -581.0
+
+[node name="MusicSlider" parent="." unique_id=1509061948 instance=ExtResource("8_3uhad")]
+layout_mode = 1
+offset_left = 403.0
+offset_top = 15.0
+offset_right = -382.0
+offset_bottom = -609.0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

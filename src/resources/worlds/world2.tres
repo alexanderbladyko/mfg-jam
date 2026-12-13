@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="WorldParams" format=3]
+[gd_resource type="Resource" script_class="WorldParams" format=3 uid="uid://b1j8u6asd8nsl"]
 
-[ext_resource type="Script" path="res://src/resources/world_params.gd" id="1_bridt"]
-[ext_resource type="Script" path="res://src/resources/spawner_params.gd" id="2_u1mqy"]
-[ext_resource type="Script" path="res://src/resources/wave_params.gd" id="3_sjj6j"]
+[ext_resource type="Script" uid="uid://borpgu1lanw07" path="res://src/resources/world_params.gd" id="1_bridt"]
+[ext_resource type="Script" uid="uid://cj8yubu1lxbj6" path="res://src/resources/spawner_params.gd" id="2_u1mqy"]
+[ext_resource type="Script" uid="uid://crk1v8julexus" path="res://src/resources/wave_params.gd" id="3_sjj6j"]
 
 [sub_resource type="Resource" id="Resource_0r0t6"]
 script = ExtResource("3_sjj6j")

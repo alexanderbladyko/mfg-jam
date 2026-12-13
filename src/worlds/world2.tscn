@@ -1,8 +1,11 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://iwlyoalefcr8"]
 
 [ext_resource type="PackedScene" uid="uid://bce5frdfxuodo" path="res://src/worlds/base_world.tscn" id="1_base"]
-[ext_resource type="Resource" path="res://src/resources/worlds/world2.tres" id="2_params"]
+[ext_resource type="Resource" uid="uid://b1j8u6asd8nsl" path="res://src/resources/worlds/world2.tres" id="2_params"]
 
-[node name="Game" instance=ExtResource("1_base")]
+[node name="Game" unique_id=1460736914 instance=ExtResource("1_base")]
 world_params = ExtResource("2_params")
 world_index = 2
+
+[node name="AudioStreamPlayer" parent="." index="0" unique_id=1622203497]
+bus = &"Music"
