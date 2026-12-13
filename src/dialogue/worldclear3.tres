@@ -6,6 +6,21 @@
 [ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_awa4q"]
 [ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_anxyg"]
 [ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="5_pugv7"]
+[ext_resource type="Texture2D" uid="uid://bn4xmknut7d7m" path="res://src/dialogue/Assets/PictureBg/Black.png" id="6_wfo13"]
+[ext_resource type="Texture2D" uid="uid://w1j6hfjrwmuy" path="res://src/dialogue/Assets/PictureBg/SergeantAuraNoMedalBg.png" id="7_w4sqw"]
+[ext_resource type="Texture2D" uid="uid://34f60yv0wg4j" path="res://src/dialogue/Assets/Assets/sergeant talk.png" id="8_3gdpy"]
+[ext_resource type="Texture2D" uid="uid://b2ec22dx8ibtk" path="res://src/dialogue/Assets/Assets/Sergeant-box.png" id="9_i3kmg"]
+[ext_resource type="Texture2D" uid="uid://dpntn40mh6dmo" path="res://src/dialogue/Assets/PictureBg/AuraFarmSergeantBg.png" id="10_ehmg3"]
+[ext_resource type="Texture2D" uid="uid://t6pir6ogcrcs" path="res://src/dialogue/Assets/Assets/Surprised-eneles.png" id="11_p7xrx"]
+[ext_resource type="Texture2D" uid="uid://d06a7380v5xux" path="res://src/dialogue/Assets/Assets/Eneles-box.png" id="12_goau2"]
+[ext_resource type="Texture2D" uid="uid://do3eeeojr6xna" path="res://src/dialogue/Assets/Assets/angry-sergeant.png" id="13_wffk6"]
+[ext_resource type="Texture2D" uid="uid://dv571b5loyv6k" path="res://src/dialogue/Assets/PictureBg/oEnelesBg.png" id="14_prppn"]
+[ext_resource type="Texture2D" uid="uid://w88a4hlw2xlh" path="res://src/dialogue/Assets/Assets/Chuffed-eneles.png" id="15_s84op"]
+[ext_resource type="Texture2D" uid="uid://dxyrr0eq2wnfs" path="res://src/dialogue/Assets/PictureBg/oEnelesBgMedal.png" id="16_4sd6k"]
+[ext_resource type="AudioStream" uid="uid://c7bi8ssg7vox" path="res://src/dialogue/Assets/PictureBg/soundsforstory-ring-drop-263966.mp3" id="17_krgku"]
+[ext_resource type="Texture2D" uid="uid://b0531wsqrxv18" path="res://src/dialogue/Assets/PictureBg/ENDBG.png" id="18_ddju3"]
+[ext_resource type="Texture2D" uid="uid://c4xq1o8wrgp4b" path="res://src/dialogue/Assets/Assets/sweating-seargeant.png" id="19_30bh1"]
+[ext_resource type="Texture2D" uid="uid://cco4qqfpdpj2b" path="res://src/dialogue/Assets/Assets/Squeezeeye-Sergeant.png" id="20_hn4tj"]
 
 [sub_resource type="Resource" id="Resource_pqiyv"]
 script = ExtResource("1_nefki")
@@ -17,7 +32,129 @@ voice = ExtResource("4_anxyg")
 text = "Good work Cadet 11. Be sure to keep it up when you’re out on the field for real."
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
+[sub_resource type="Resource" id="Resource_stivh"]
+script = ExtResource("1_nefki")
+speaker = " Transition"
+background = ExtResource("6_wfo13")
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_e56xy"]
+script = ExtResource("1_nefki")
+speaker = " Sergeant"
+portrait = ExtResource("8_3gdpy")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("7_w4sqw")
+voice = ExtResource("4_anxyg")
+text = "Attention, eyes forward! 
+
+What a day for you all, especially for our newer cadets."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_g1s1x"]
+script = ExtResource("1_nefki")
+speaker = " Sergeant"
+portrait = ExtResource("8_3gdpy")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("7_w4sqw")
+voice = ExtResource("4_anxyg")
+text = "There’s some things I need to give you all."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_50ges"]
+script = ExtResource("1_nefki")
+speaker = " Eneles"
+portrait = ExtResource("11_p7xrx")
+text_box = ExtResource("12_goau2")
+background = ExtResource("10_ehmg3")
+text = "Sir! Sergeant Sir!! What are we getting these medals for?"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_h6yjl"]
+script = ExtResource("1_nefki")
+speaker = " Sergeant"
+portrait = ExtResource("8_3gdpy")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("10_ehmg3")
+voice = ExtResource("4_anxyg")
+text = "These are to show that you have graduated from cadetship. 
+Your families must be proud."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_1yvk7"]
+script = ExtResource("1_nefki")
+speaker = " Sergeant"
+portrait = ExtResource("13_wffk6")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("10_ehmg3")
+voice = ExtResource("4_anxyg")
+text = "It brings me great pleasure in welcoming you,
+fine starfighters into the great Zarix air force after you proved your skills."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_hc382"]
+script = ExtResource("1_nefki")
+speaker = " Eneles"
+portrait = ExtResource("15_s84op")
+text_box = ExtResource("12_goau2")
+background = ExtResource("14_prppn")
+text = "Even me?!??"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_r21xm"]
+script = ExtResource("1_nefki")
+speaker = " Sergeant"
+portrait = ExtResource("8_3gdpy")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("16_4sd6k")
+voice = ExtResource("4_anxyg")
+text = "Of course, you had great improvement, 
+
+Miss Cadet 11."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_7hnqj"]
+script = ExtResource("1_nefki")
+speaker = " Eneles"
+portrait = ExtResource("11_p7xrx")
+text_box = ExtResource("12_goau2")
+background = ExtResource("16_4sd6k")
+voice = ExtResource("17_krgku")
+text = "There’s no Miss in my name,
+
+Sergeant…"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_dcdtj"]
+script = ExtResource("1_nefki")
+speaker = " Sergeant"
+portrait = ExtResource("8_3gdpy")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("18_ddju3")
+voice = ExtResource("4_anxyg")
+text = "And there’s no Mr in sergeant."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_jfuyp"]
+script = ExtResource("1_nefki")
+speaker = " Sergeant"
+portrait = ExtResource("19_30bh1")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("18_ddju3")
+voice = ExtResource("4_anxyg")
+text = "Or sheriff..."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_q2u17"]
+script = ExtResource("1_nefki")
+speaker = "Sergeant"
+portrait = ExtResource("20_hn4tj")
+text_box = ExtResource("9_i3kmg")
+background = ExtResource("18_ddju3")
+voice = ExtResource("4_anxyg")
+text = "Or lord ..."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
 [resource]
 script = ExtResource("5_pugv7")
-lines = Array[ExtResource("1_nefki")]([SubResource("Resource_pqiyv")])
+lines = Array[ExtResource("1_nefki")]([SubResource("Resource_pqiyv"), SubResource("Resource_stivh"), SubResource("Resource_e56xy"), SubResource("Resource_g1s1x"), SubResource("Resource_50ges"), SubResource("Resource_h6yjl"), SubResource("Resource_1yvk7"), SubResource("Resource_hc382"), SubResource("Resource_r21xm"), SubResource("Resource_7hnqj"), SubResource("Resource_dcdtj"), SubResource("Resource_jfuyp"), SubResource("Resource_q2u17")])
 metadata/_custom_type_script = "uid://bvcngbpigiv71"

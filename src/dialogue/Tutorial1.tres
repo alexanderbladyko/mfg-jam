@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_ciasy"]
 [ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_6doou"]
-[ext_resource type="Texture2D" uid="uid://do3eeeojr6xna" path="res://src/dialogue/Assets/Assets/angry-sergeant.png" id="2_ox8ly"]
 [ext_resource type="Texture2D" uid="uid://65yjo8b55h32" path="res://src/dialogue/Assets/PictureBg/ATTENTION_bg.png" id="2_vtdu4"]
 [ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_giaus"]
 [ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_d3kdp"]
 [ext_resource type="Texture2D" uid="uid://br00ttfnn7ej8" path="res://src/dialogue/Assets/Eneles-talk.png" id="5_c5roa"]
 [ext_resource type="Texture2D" uid="uid://d25sjjfcahs2u" path="res://src/dialogue/Assets/Eneles-box.png" id="6_ox8ly"]
-[ext_resource type="Texture2D" uid="uid://dy5vc31xdiayj" path="res://src/dialogue/Assets/PictureBg/EnelesSaluteBg.png" id="7_4endu"]
 [ext_resource type="AudioStream" uid="uid://d0pulslhbunqy" path="res://src/dialogue/Assets/eneles_voiceclip.wav" id="7_hackh"]
+[ext_resource type="Texture2D" uid="uid://ck51cbw4fjhxy" path="res://src/dialogue/Assets/PictureBg/NewEnelesSaluteBg.png" id="7_k0i1n"]
 [ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="8_cvcbj"]
 [ext_resource type="Texture2D" uid="uid://vx8hi3oq50vx" path="res://src/dialogue/Assets/Assets/excited-enels.png" id="9_hackh"]
 [ext_resource type="Texture2D" uid="uid://do3eeeojr6xna" path="res://src/dialogue/Assets/Assets/angry-sergeant.png" id="10_cvcbj"]
@@ -28,7 +27,7 @@
 [sub_resource type="Resource" id="Resource_8kpfi"]
 script = ExtResource("1_ciasy")
 speaker = " Sergeant"
-portrait = ExtResource("2_ox8ly")
+portrait = ExtResource("10_cvcbj")
 text_box = ExtResource("3_giaus")
 background = ExtResource("2_vtdu4")
 voice = ExtResource("4_d3kdp")
@@ -60,7 +59,7 @@ script = ExtResource("1_ciasy")
 speaker = "Eneles"
 portrait = ExtResource("5_c5roa")
 text_box = ExtResource("6_ox8ly")
-background = ExtResource("7_4endu")
+background = ExtResource("7_k0i1n")
 voice = ExtResource("7_hackh")
 text = "Sir yes sir!!! 
 It's Eneles, actually!!! "
@@ -71,7 +70,7 @@ script = ExtResource("1_ciasy")
 speaker = " Eneles"
 portrait = ExtResource("9_hackh")
 text_box = ExtResource("6_ox8ly")
-background = ExtResource("7_4endu")
+background = ExtResource("7_k0i1n")
 voice = ExtResource("7_hackh")
 text = "Present and reporting for duty! I’m ready to go when you are Mr Sergeant! "
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
@@ -81,7 +80,7 @@ script = ExtResource("1_ciasy")
 speaker = " Sergeant"
 portrait = ExtResource("10_cvcbj")
 text_box = ExtResource("3_giaus")
-background = ExtResource("7_4endu")
+background = ExtResource("7_k0i1n")
 voice = ExtResource("4_d3kdp")
 text = " There’s no mister, it's just- forget it.."
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
@@ -89,7 +88,7 @@ metadata/_custom_type_script = "uid://bx80kibne0w4i"
 [sub_resource type="Resource" id="Resource_8xrp3"]
 script = ExtResource("1_ciasy")
 speaker = " Sergeant"
-portrait = ExtResource("2_ox8ly")
+portrait = ExtResource("10_cvcbj")
 text_box = ExtResource("3_giaus")
 background = ExtResource("13_b1beu")
 voice = ExtResource("4_d3kdp")
@@ -102,7 +101,7 @@ load_path = "res://.godot/imported/Sergeant-box.png-07a3b434fad7c9c49e51e523c757
 [sub_resource type="Resource" id="Resource_80b1d"]
 script = ExtResource("1_ciasy")
 speaker = "  Sergeant"
-portrait = ExtResource("2_ox8ly")
+portrait = ExtResource("10_cvcbj")
 text_box = SubResource("CompressedTexture2D_knjp0")
 background = ExtResource("14_e878l")
 voice = ExtResource("4_d3kdp")
