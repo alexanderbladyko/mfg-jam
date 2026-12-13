@@ -215,7 +215,6 @@ offset_left = -951.56006
 offset_top = 9537.217
 offset_right = -551.56006
 offset_bottom = 9567.217
-theme_override_colors/font_color = Color(0.5497354, 0.2768167, 0.23617274, 1)
 theme_override_fonts/font = ExtResource("3_gf3jv")
 text = "UPGRADES"
 
