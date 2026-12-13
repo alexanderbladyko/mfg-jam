@@ -86,7 +86,7 @@ func exit_to_shop() -> void:
 	_leaving = true
 	_exit_timer = 0.0
 	if won:
-		await Dialogue.start_dialogue("worldclear")
+		await Dialogue.start_dialogue("worldclear%d" % world_index)
 	get_tree().change_scene_to_file(shop_scene)
 
 

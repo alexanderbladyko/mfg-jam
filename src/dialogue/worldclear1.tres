@@ -12,7 +12,7 @@ speaker = " Sergeant"
 portrait = ExtResource("2_rubtk")
 text_box = ExtResource("3_xssr5")
 voice = ExtResource("4_uxv21")
-text = " Good work Cadet 11. Be sure to keep it up when you’re out on the field for real."
+text = "Keep this up and you’ll be accepted as a proper starfighter in no time."
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
 [resource]

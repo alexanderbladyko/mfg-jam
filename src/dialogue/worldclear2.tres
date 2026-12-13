@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://c47hc846t2y8e"]
+
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_el75g"]
+[ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_trk7j"]
+[ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_bye46"]
+[ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_fvqbt"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="5_fl170"]
+
+[sub_resource type="Resource" id="Resource_pqiyv"]
+script = ExtResource("1_el75g")
+speaker = " Sergeant"
+portrait = ExtResource("2_trk7j")
+text_box = ExtResource("3_bye46")
+voice = ExtResource("4_fvqbt")
+text = " Good work Cadet 11. Be sure to keep it up when you’re out on the field for real."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[resource]
+script = ExtResource("5_fl170")
+lines = Array[ExtResource("1_el75g")]([SubResource("Resource_pqiyv")])
+metadata/_custom_type_script = "uid://bvcngbpigiv71"
