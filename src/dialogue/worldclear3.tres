@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dpntn40mh6dmo" path="res://src/dialogue/Assets/PictureBg/AuraFarmSergeantBg.png" id="10_ehmg3"]
 [ext_resource type="Texture2D" uid="uid://t6pir6ogcrcs" path="res://src/dialogue/Assets/Assets/Surprised-eneles.png" id="11_p7xrx"]
 [ext_resource type="Texture2D" uid="uid://d06a7380v5xux" path="res://src/dialogue/Assets/Assets/Eneles-box.png" id="12_goau2"]
+[ext_resource type="AudioStream" uid="uid://d0pulslhbunqy" path="res://src/dialogue/Assets/eneles_voiceclip.wav" id="13_w4sqw"]
 [ext_resource type="Texture2D" uid="uid://do3eeeojr6xna" path="res://src/dialogue/Assets/Assets/angry-sergeant.png" id="13_wffk6"]
 [ext_resource type="Texture2D" uid="uid://dv571b5loyv6k" path="res://src/dialogue/Assets/PictureBg/oEnelesBg.png" id="14_prppn"]
 [ext_resource type="Texture2D" uid="uid://w88a4hlw2xlh" path="res://src/dialogue/Assets/Assets/Chuffed-eneles.png" id="15_s84op"]
@@ -66,6 +67,7 @@ speaker = " Eneles"
 portrait = ExtResource("11_p7xrx")
 text_box = ExtResource("12_goau2")
 background = ExtResource("10_ehmg3")
+voice = ExtResource("13_w4sqw")
 text = "Sir! Sergeant Sir!! What are we getting these medals for?"
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
@@ -97,6 +99,7 @@ speaker = " Eneles"
 portrait = ExtResource("15_s84op")
 text_box = ExtResource("12_goau2")
 background = ExtResource("14_prppn")
+voice = ExtResource("13_w4sqw")
 text = "Even me?!??"
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
