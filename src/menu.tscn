@@ -47,9 +47,9 @@ offset_bottom = -193.0
 
 [node name="MusicSlider" parent="." unique_id=1509061948 instance=ExtResource("3_cyxwt")]
 layout_mode = 1
-offset_left = 317.0
+offset_left = 316.0
 offset_top = 502.0
-offset_right = -265.0
+offset_right = -289.0
 offset_bottom = -122.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=220901509]
