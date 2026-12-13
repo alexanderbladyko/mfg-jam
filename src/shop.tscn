@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://b2au87sn6oaie"]
 
 [ext_resource type="Script" uid="uid://bipjgainyjsbp" path="res://src/shop.gd" id="1_shop"]
-[ext_resource type="Texture2D" uid="uid://dw6moc7mkjf0c" path="res://assets/sprites/Player.webp" id="2_1cjfr"]
+[ext_resource type="Texture2D" uid="uid://cq6xyeak70jfg" path="res://src/dialogue/Assets/Assets/Eneles.webp" id="2_3uhad"]
 [ext_resource type="PackedScene" uid="uid://bvdesv6aiem8f" path="res://src/scenes/components/upgrade_button.tscn" id="2_upg_btn"]
 [ext_resource type="FontFile" uid="uid://c1rng0wgdgw56" path="res://src/dialogue/Assets/PlayerSansMono8x8-Italic.otf" id="3_gf3jv"]
 [ext_resource type="AudioStream" uid="uid://dqy36bsukv5rl" path="res://assets/sounds/shop_theme!.mp3" id="3_ra5xc"]
 [ext_resource type="PackedScene" uid="uid://b27d60k041qrb" path="res://src/scenes/components/world_button.tscn" id="4_world_btn"]
-[ext_resource type="Texture2D" uid="uid://dd5v08kw7qcuj" path="res://src/dialogue/Assets/Assets/abilitytree-pixilart.png" id="5_3uhad"]
+[ext_resource type="Texture2D" uid="uid://bw3oxv2bbcxbp" path="res://src/dialogue/Assets/Assets/NewAbilityBg.png" id="5_yb4pk"]
 [ext_resource type="PackedScene" uid="uid://1sisgcvugln4" path="res://src/scenes/components/sfx_slider.tscn" id="7_57fcx"]
 [ext_resource type="PackedScene" uid="uid://cbko2ppritlsw" path="res://src/scenes/components/music_slider.tscn" id="8_3uhad"]
 
@@ -20,9 +20,9 @@ grow_vertical = 2
 script = ExtResource("1_shop")
 
 [node name="Player" type="Sprite2D" parent="." unique_id=2023725407]
-position = Vector2(250.00002, 308)
-scale = Vector2(0.26119402, 0.26119402)
-texture = ExtResource("2_1cjfr")
+position = Vector2(261.65768, 311.5)
+scale = Vector2(0.4285272, 0.42089847)
+texture = ExtResource("2_3uhad")
 
 [node name="CurrencyLabel" type="Label" parent="." unique_id=1463649204]
 layout_mode = 1
@@ -115,8 +115,8 @@ layer = -1
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1639290498]
 position = Vector2(576.00006, 324)
-scale = Vector2(1.7999998, 1.8000002)
-texture = ExtResource("5_3uhad")
+scale = Vector2(0.9, 0.9000001)
+texture = ExtResource("5_yb4pk")
 
 [node name="WorldList" type="HBoxContainer" parent="." unique_id=1991000010]
 layout_mode = 1
