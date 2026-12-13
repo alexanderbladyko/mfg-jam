@@ -7,6 +7,7 @@ static var current: Arena = null
 @export var world_index: int = 0
 @export var world_size: Vector2 = Vector2(23040, 12960)
 @export var shop_scene: String = "res://src/shop.tscn"
+@export var menu_scene: String = "res://src/menu.tscn"
 @export var exit_delay: float = 2.5
 
 signal score_changed(score: int)
@@ -87,7 +88,10 @@ func exit_to_shop() -> void:
 	_exit_timer = 0.0
 	if won:
 		await Dialogue.start_dialogue("worldclear%d" % world_index)
-	get_tree().change_scene_to_file(shop_scene)
+	if world_index == 3:
+		get_tree().change_scene_to_file(menu_scene)
+	else:
+		get_tree().change_scene_to_file(shop_scene)
 
 
 func bounds() -> Rect2:
