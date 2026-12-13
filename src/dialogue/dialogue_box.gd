@@ -7,6 +7,7 @@ signal advanced
 
 @export var click_completes_line: bool = true
 
+@onready var background: TextureRect = $Background
 @onready var box_bg: TextureRect = $BoxBg
 @onready var portrait: TextureRect = $Portrait
 @onready var speaker_label: Label = get_node_or_null("SpeakerLabel") as Label
@@ -24,6 +25,9 @@ func _ready() -> void:
 func show_line(line: DialogueLine) -> void:
 	if line == null:
 		return
+
+	background.texture = line.background
+	background.visible = line.background != null
 
 	box_bg.texture = line.text_box
 	box_bg.visible = line.text_box != null
