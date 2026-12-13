@@ -1,71 +1,217 @@
-[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://tvas043gbm0d"]
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cm32d5emk5mf3"]
 
-[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_ohrla"]
-[ext_resource type="Texture2D" uid="uid://34f60yv0wg4j" path="res://src/dialogue/Assets/Assets/sergeant talk.png" id="2_ect4o"]
-[ext_resource type="Texture2D" uid="uid://b2ec22dx8ibtk" path="res://src/dialogue/Assets/Assets/Sergeant-box.png" id="3_6pd0i"]
-[ext_resource type="AudioStream" uid="uid://c0wkf1whtal0n" path="res://src/dialogue/Assets/Assets/sergent_voiceclip.wav" id="4_jm12u"]
-[ext_resource type="Texture2D" uid="uid://t6pir6ogcrcs" path="res://src/dialogue/Assets/Assets/Surprised-eneles.png" id="5_i62tn"]
-[ext_resource type="Texture2D" uid="uid://d06a7380v5xux" path="res://src/dialogue/Assets/Assets/Eneles-box.png" id="6_j64lx"]
-[ext_resource type="AudioStream" uid="uid://ddhoqn5kpk1cs" path="res://src/dialogue/Assets/Assets/eneles_voiceclip.wav" id="7_2akaq"]
-[ext_resource type="Texture2D" uid="uid://cklcl5an21jrr" path="res://src/dialogue/Assets/Assets/...Sergeant.png" id="8_a0tka"]
-[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="9_thh3f"]
+[ext_resource type="Script" uid="uid://bx80kibne0w4i" path="res://src/dialogue/DialogueLine.gd" id="1_ciasy"]
+[ext_resource type="Texture2D" uid="uid://cn7c0a3ul20gu" path="res://src/dialogue/Assets/sergeant talk.png" id="2_6doou"]
+[ext_resource type="Texture2D" uid="uid://do3eeeojr6xna" path="res://src/dialogue/Assets/Assets/angry-sergeant.png" id="2_ox8ly"]
+[ext_resource type="Texture2D" uid="uid://65yjo8b55h32" path="res://src/dialogue/Assets/PictureBg/ATTENTION_bg.png" id="2_vtdu4"]
+[ext_resource type="Texture2D" uid="uid://t006cnrfv2if" path="res://src/dialogue/Assets/Sergeant-box.png" id="3_giaus"]
+[ext_resource type="AudioStream" uid="uid://dnxa38x6okhpn" path="res://src/dialogue/Assets/sergent_voiceclip.wav" id="4_d3kdp"]
+[ext_resource type="Texture2D" uid="uid://br00ttfnn7ej8" path="res://src/dialogue/Assets/Eneles-talk.png" id="5_c5roa"]
+[ext_resource type="Texture2D" uid="uid://d25sjjfcahs2u" path="res://src/dialogue/Assets/Eneles-box.png" id="6_ox8ly"]
+[ext_resource type="Texture2D" uid="uid://dy5vc31xdiayj" path="res://src/dialogue/Assets/PictureBg/EnelesSaluteBg.png" id="7_4endu"]
+[ext_resource type="AudioStream" uid="uid://d0pulslhbunqy" path="res://src/dialogue/Assets/eneles_voiceclip.wav" id="7_hackh"]
+[ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="8_cvcbj"]
+[ext_resource type="Texture2D" uid="uid://vx8hi3oq50vx" path="res://src/dialogue/Assets/Assets/excited-enels.png" id="9_hackh"]
+[ext_resource type="Texture2D" uid="uid://cklcl5an21jrr" path="res://src/dialogue/Assets/Assets/...Sergeant.png" id="10_cvcbj"]
+[ext_resource type="Texture2D" uid="uid://34f60yv0wg4j" path="res://src/dialogue/Assets/Assets/sergeant talk.png" id="11_vg5o2"]
+[ext_resource type="Texture2D" uid="uid://c4xq1o8wrgp4b" path="res://src/dialogue/Assets/Assets/sweating-seargeant.png" id="12_knjp0"]
+[ext_resource type="Texture2D" uid="uid://bfk1dujalvaaw" path="res://src/dialogue/Assets/PictureBg/SergeantBg.png" id="13_b1beu"]
+[ext_resource type="Texture2D" uid="uid://c2chxaro1qjcu" path="res://src/dialogue/Assets/PictureBg/SergentBgRocket.png" id="14_e878l"]
+[ext_resource type="Texture2D" uid="uid://cjhto2idt01af" path="res://src/dialogue/Assets/PictureBg/SergeantBgPlanet.png" id="16_s6vrk"]
+[ext_resource type="Texture2D" uid="uid://bn4xmknut7d7m" path="res://src/dialogue/Assets/PictureBg/Black.png" id="18_bm42k"]
+[ext_resource type="Texture2D" uid="uid://t6pir6ogcrcs" path="res://src/dialogue/Assets/Assets/Surprised-eneles.png" id="19_tb5w8"]
+[ext_resource type="Texture2D" uid="uid://d06a7380v5xux" path="res://src/dialogue/Assets/Assets/Eneles-box.png" id="20_vimee"]
+[ext_resource type="AudioStream" uid="uid://ddhoqn5kpk1cs" path="res://src/dialogue/Assets/Assets/eneles_voiceclip.wav" id="21_mn6fb"]
+[ext_resource type="Texture2D" uid="uid://b2ec22dx8ibtk" path="res://src/dialogue/Assets/Assets/Sergeant-box.png" id="22_23hr3"]
+[ext_resource type="AudioStream" uid="uid://c0wkf1whtal0n" path="res://src/dialogue/Assets/Assets/sergent_voiceclip.wav" id="23_8pila"]
 
-[sub_resource type="Resource" id="Resource_7vtiw"]
-script = ExtResource("1_ohrla")
+[sub_resource type="Resource" id="Resource_8kpfi"]
+script = ExtResource("1_ciasy")
 speaker = " Sergeant"
-portrait = ExtResource("2_ect4o")
-text_box = ExtResource("3_6pd0i")
-voice = ExtResource("4_jm12u")
+portrait = ExtResource("2_ox8ly")
+text_box = ExtResource("3_giaus")
+background = ExtResource("2_vtdu4")
+voice = ExtResource("4_d3kdp")
+text = " Attention, eyes forward!"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_cyxwt"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("2_6doou")
+text_box = ExtResource("3_giaus")
+background = ExtResource("2_vtdu4")
+voice = ExtResource("4_d3kdp")
+text = "Today we welcome a new transfer to our squadron filling the slot for Planet Cadet 11. "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_85o3j"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("2_6doou")
+text_box = ExtResource("3_giaus")
+background = ExtResource("2_vtdu4")
+voice = ExtResource("4_d3kdp")
+text = " Selene, was it?"
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_j5tnf"]
+script = ExtResource("1_ciasy")
+speaker = "Eneles"
+portrait = ExtResource("5_c5roa")
+text_box = ExtResource("6_ox8ly")
+background = ExtResource("7_4endu")
+voice = ExtResource("7_hackh")
+text = "Sir yes sir!!! 
+It's Eneles, actually!!! "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_aiveh"]
+script = ExtResource("1_ciasy")
+speaker = " Eneles"
+portrait = ExtResource("9_hackh")
+text_box = ExtResource("6_ox8ly")
+background = ExtResource("7_4endu")
+voice = ExtResource("7_hackh")
+text = "Present and reporting for duty! I’m ready to go when you are Mr Sergeant! "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_4ptp2"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("10_cvcbj")
+text_box = ExtResource("3_giaus")
+background = ExtResource("7_4endu")
+voice = ExtResource("4_d3kdp")
+text = " There’s no mister, it's just- forget it.."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_8xrp3"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("2_ox8ly")
+text_box = ExtResource("3_giaus")
+background = ExtResource("13_b1beu")
+voice = ExtResource("4_d3kdp")
+text = " Listen up! As soldiers of the Zarix Monarchy it’s our duty to protect the border."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_knjp0"]
+load_path = "res://.godot/imported/Sergeant-box.png-07a3b434fad7c9c49e51e523c757c8ab.ctex"
+
+[sub_resource type="Resource" id="Resource_80b1d"]
+script = ExtResource("1_ciasy")
+speaker = "  Sergeant"
+portrait = ExtResource("2_ox8ly")
+text_box = SubResource("CompressedTexture2D_knjp0")
+background = ExtResource("14_e878l")
+voice = ExtResource("4_d3kdp")
+text = "Other starfighters are getting torn apart out there, so we need to get you cadets to properly fly our disguised ships. "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_0cv6u"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("11_vg5o2")
+text_box = SubResource("CompressedTexture2D_knjp0")
+background = ExtResource("14_e878l")
+voice = ExtResource("4_d3kdp")
+text = "That's why you’re not flying the standard ships today. "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_rsbyn"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("2_6doou")
+text_box = ExtResource("3_giaus")
+background = ExtResource("16_s6vrk")
+voice = ExtResource("4_d3kdp")
+text = " You’ll be piloting the newest tech our engineers have to offer: mechanical planets."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_qkg71"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("2_6doou")
+text_box = ExtResource("3_giaus")
+background = ExtResource("16_s6vrk")
+voice = ExtResource("4_d3kdp")
+text = " So strap in, follow protocol, and despite this being training— "
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_dk3r8"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("12_knjp0")
+text_box = ExtResource("3_giaus")
+background = ExtResource("16_s6vrk")
+voice = ExtResource("4_d3kdp")
+text = " try not to die.."
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_q2hvs"]
+script = ExtResource("1_ciasy")
+speaker = " Transition"
+background = ExtResource("18_bm42k")
+metadata/_custom_type_script = "uid://bx80kibne0w4i"
+
+[sub_resource type="Resource" id="Resource_5tpvw"]
+script = ExtResource("1_ciasy")
+speaker = " Sergeant"
+portrait = ExtResource("11_vg5o2")
+text_box = ExtResource("3_giaus")
+voice = ExtResource("4_d3kdp")
 text = "Can you hear me Cadet 11? I repeat, can you hear me?"
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
-[sub_resource type="Resource" id="Resource_65wrv"]
-script = ExtResource("1_ohrla")
+[sub_resource type="Resource" id="Resource_2p8i3"]
+script = ExtResource("1_ciasy")
 speaker = " Eneles"
-portrait = ExtResource("5_i62tn")
-text_box = ExtResource("6_j64lx")
-voice = ExtResource("7_2akaq")
+portrait = ExtResource("19_tb5w8")
+text_box = ExtResource("20_vimee")
+voice = ExtResource("21_mn6fb")
 text = "Hello? Alien Commander, is that you!? "
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
-[sub_resource type="Resource" id="Resource_fq0i7"]
-script = ExtResource("1_ohrla")
+[sub_resource type="Resource" id="Resource_uxwag"]
+script = ExtResource("1_ciasy")
 speaker = " Sergeant"
-portrait = ExtResource("8_a0tka")
-text_box = ExtResource("3_6pd0i")
-text = " ... [sighs]"
+portrait = ExtResource("10_cvcbj")
+text_box = ExtResource("22_23hr3")
+voice = ExtResource("23_8pila")
+text = "  ... [sighs]"
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
-[sub_resource type="Resource" id="Resource_3pksr"]
-script = ExtResource("1_ohrla")
-speaker = " Sergeant"
-portrait = ExtResource("2_ect4o")
-text_box = ExtResource("3_6pd0i")
-voice = ExtResource("4_jm12u")
+[sub_resource type="Resource" id="Resource_lqklj"]
+script = ExtResource("1_ciasy")
+speaker = "Sergeant "
+portrait = ExtResource("12_knjp0")
+text_box = ExtResource("22_23hr3")
+voice = ExtResource("23_8pila")
 text = "Yes, I’m on the receiver in the space pod. Before we begin training with the other cadets, you'll have to learn the basics. "
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
-[sub_resource type="Resource" id="Resource_2wr5d"]
-script = ExtResource("1_ohrla")
+[sub_resource type="Resource" id="Resource_xu2dk"]
+script = ExtResource("1_ciasy")
 speaker = " Sergeant"
-portrait = ExtResource("2_ect4o")
-text_box = ExtResource("3_6pd0i")
-voice = ExtResource("4_jm12u")
-text = " I assume you’ve done piloting before, correct? 
+portrait = ExtResource("11_vg5o2")
+text_box = ExtResource("22_23hr3")
+voice = ExtResource("23_8pila")
+text = "I assume you’ve done piloting before, correct? 
 
 It’ll work the same here, just a bit jankier."
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
-[sub_resource type="Resource" id="Resource_jy13r"]
-script = ExtResource("1_ohrla")
+[sub_resource type="Resource" id="Resource_cfxdq"]
+script = ExtResource("1_ciasy")
 speaker = " Sergeant"
-portrait = ExtResource("2_ect4o")
-text_box = ExtResource("3_6pd0i")
-voice = ExtResource("4_jm12u")
+portrait = ExtResource("11_vg5o2")
+text_box = ExtResource("22_23hr3")
+voice = ExtResource("23_8pila")
 text = "We’ll start off by moving to this zone"
 metadata/_custom_type_script = "uid://bx80kibne0w4i"
 
 [resource]
-script = ExtResource("9_thh3f")
-lines = Array[ExtResource("1_ohrla")]([SubResource("Resource_7vtiw"), SubResource("Resource_65wrv"), SubResource("Resource_fq0i7"), SubResource("Resource_3pksr"), SubResource("Resource_2wr5d"), SubResource("Resource_jy13r")])
+script = ExtResource("8_cvcbj")
+lines = Array[ExtResource("1_ciasy")]([SubResource("Resource_8kpfi"), SubResource("Resource_cyxwt"), SubResource("Resource_85o3j"), SubResource("Resource_j5tnf"), SubResource("Resource_aiveh"), SubResource("Resource_4ptp2"), SubResource("Resource_8xrp3"), SubResource("Resource_80b1d"), SubResource("Resource_0cv6u"), SubResource("Resource_rsbyn"), SubResource("Resource_qkg71"), SubResource("Resource_dk3r8"), SubResource("Resource_q2hvs"), SubResource("Resource_5tpvw"), SubResource("Resource_2p8i3"), SubResource("Resource_uxwag"), SubResource("Resource_lqklj"), SubResource("Resource_xu2dk"), SubResource("Resource_cfxdq")])
 metadata/_custom_type_script = "uid://bvcngbpigiv71"
