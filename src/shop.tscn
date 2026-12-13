@@ -164,6 +164,7 @@ theme_override_fonts/font = ExtResource("3_gf3jv")
 text = "PLAY"
 
 [node name="Button2" type="Button" parent="." unique_id=686670614]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

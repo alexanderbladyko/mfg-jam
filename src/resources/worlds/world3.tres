@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_v3mh7"]
 script = ExtResource("3_fdvl3")
-time = 1.5
+time = 2.0
 snipers = 2
 heavies = 1
 

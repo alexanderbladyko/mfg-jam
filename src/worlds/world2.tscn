@@ -2,10 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://bce5frdfxuodo" path="res://src/worlds/base_world.tscn" id="1_base"]
 [ext_resource type="Resource" uid="uid://b1j8u6asd8nsl" path="res://src/resources/worlds/world2.tres" id="2_params"]
+[ext_resource type="AudioStream" uid="uid://dk2bsd5cbo0w3" path="res://assets/sounds/song1.wav" id="3_j8pan"]
 
 [node name="Game" unique_id=1460736914 instance=ExtResource("1_base")]
 world_params = ExtResource("2_params")
 world_index = 2
 
 [node name="AudioStreamPlayer" parent="." index="0" unique_id=1622203497]
+stream = ExtResource("3_j8pan")
+autoplay = true
 bus = &"Music"

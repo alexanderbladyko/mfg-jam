@@ -6,20 +6,21 @@
 
 [sub_resource type="Resource" id="Resource_0r0t6"]
 script = ExtResource("3_sjj6j")
-time = 1.5
+time = 2.0
 scouts = 2
 snipers = 1
 
 [sub_resource type="Resource" id="Resource_fm46p"]
 script = ExtResource("3_sjj6j")
-time = 12.0
-scouts = 3
-snipers = 2
+time = 20.0
+scouts = 2
+snipers = 1
+heavies = 1
 
 [sub_resource type="Resource" id="Resource_dpugi"]
 script = ExtResource("3_sjj6j")
-time = 24.0
-scouts = 3
+time = 40.0
+scouts = 4
 snipers = 2
 heavies = 1
 
