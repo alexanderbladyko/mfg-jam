@@ -12,7 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://d0pulslhbunqy" path="res://src/dialogue/Assets/eneles_voiceclip.wav" id="7_hackh"]
 [ext_resource type="Script" uid="uid://bvcngbpigiv71" path="res://src/dialogue/DialogueData.gd" id="8_cvcbj"]
 [ext_resource type="Texture2D" uid="uid://vx8hi3oq50vx" path="res://src/dialogue/Assets/Assets/excited-enels.png" id="9_hackh"]
-[ext_resource type="Texture2D" uid="uid://cklcl5an21jrr" path="res://src/dialogue/Assets/Assets/...Sergeant.png" id="10_cvcbj"]
+[ext_resource type="Texture2D" uid="uid://do3eeeojr6xna" path="res://src/dialogue/Assets/Assets/angry-sergeant.png" id="10_cvcbj"]
 [ext_resource type="Texture2D" uid="uid://34f60yv0wg4j" path="res://src/dialogue/Assets/Assets/sergeant talk.png" id="11_vg5o2"]
 [ext_resource type="Texture2D" uid="uid://c4xq1o8wrgp4b" path="res://src/dialogue/Assets/Assets/sweating-seargeant.png" id="12_knjp0"]
 [ext_resource type="Texture2D" uid="uid://bfk1dujalvaaw" path="res://src/dialogue/Assets/PictureBg/SergeantBg.png" id="13_b1beu"]
