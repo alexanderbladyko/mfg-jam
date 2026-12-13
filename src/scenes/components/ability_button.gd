@@ -4,7 +4,7 @@ extends VBoxContainer
 signal hovered(description: String)
 signal unhovered
 
-const SELECTED_SCALE := 1.5
+const SELECTED_SCALE := 1.2
 
 @export var upgrade_id: String = ""
 

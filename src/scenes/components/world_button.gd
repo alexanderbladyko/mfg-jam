@@ -1,7 +1,7 @@
 class_name WorldButton
 extends Button
 
-const SELECTED_SCALE := 1.5
+const SELECTED_SCALE := 1.2
 
 @export var world_index: int = 1
 

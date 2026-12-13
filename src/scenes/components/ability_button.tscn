@@ -1,13 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://crwpn5u7hhbg1"]
 
-[ext_resource type="Script" path="res://src/scenes/components/ability_button.gd" id="1_ability_btn"]
+[ext_resource type="Script" uid="uid://ddbsmnhkn2idn" path="res://src/scenes/components/ability_button.gd" id="1_ability_btn"]
 
-[node name="AbilityButton" type="VBoxContainer"]
+[node name="AbilityButton" type="VBoxContainer" unique_id=1863344612]
 theme_override_constants/separation = 4
 script = ExtResource("1_ability_btn")
 
-[node name="Button" type="Button" parent="."]
-custom_minimum_size = Vector2(96, 96)
+[node name="Button" type="Button" parent="." unique_id=387700293]
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
-expand_icon = true
 icon_alignment = 1
+expand_icon = true
